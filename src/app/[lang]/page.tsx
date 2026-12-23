@@ -102,14 +102,11 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
 
           <div className="m-head-gallery">
             {headliners.map(artist => (
-              <article key={artist.id} className={`m-art ${artist.element}`}>
+              <article key={artist.id} className="m-art">
                 <div className="m-art-frame">
                   <img src={artist.image} alt={artist.name} width={640} height={746} />
                 </div>
-                <div className="sub">
-                  <ElementMark element={artist.element} />
-                  <span>{artist.slot[lang]}</span>
-                </div>
+                <div className="sub">{artist.origin[lang]}</div>
                 <h3>{artist.name}</h3>
                 <p>{artist.bio[lang]}</p>
               </article>
@@ -118,10 +115,10 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
 
           <div className="m-locals-row">
             {localArtists.map(artist => (
-              <div key={artist.id} className={`m-loc-item ${artist.element}`}>
+              <div key={artist.id} className="m-loc-item">
                 <img src={artist.image} alt={artist.name} width={400} height={400} />
                 <strong>{artist.name}</strong>
-                <span>{artist.slot[lang]}</span>
+                <span>{artist.origin[lang]}</span>
               </div>
             ))}
           </div>
@@ -134,11 +131,11 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
               <div key={row.id} className={`m-m-row ${row.element}`}>
                 <div className="date">
                   <ElementMark element={row.element} />
-                  <span>{row.dateLabel[lang]}</span>
+                  <span>{row.elementLabel[lang]}</span>
                 </div>
                 <div className="venue">{row.venue}</div>
-                <div className="hrs">{row.hours}</div>
-                <div className="acts">{row.acts}</div>
+                <div className="hrs">{row.setting[lang]}</div>
+                <div className="acts">{row.keywords[lang]}</div>
                 <img src={row.image} alt={row.imageAlt[lang]} width={400} height={156} />
               </div>
             ))}
@@ -187,9 +184,9 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
           <div className="m-f-col">
             <h3>{t.footerVenuesTitle}</h3>
             <ul>
-              <li><a href="#schedule">18.02 · WAO Beach (Agua)</a></li>
-              <li><a href="#schedule">19.02 · WAO Jungle (Tierra)</a></li>
-              <li><a href="#schedule">20.02 · Cuckoo’s Nest (Fuego &amp; Aire)</a></li>
+              <li><a href="#schedule">WAO Beach · Agua</a></li>
+              <li><a href="#schedule">WAO Jungle · Tierra</a></li>
+              <li><a href="#schedule">Cuckoo’s Nest · Fuego &amp; Aire</a></li>
             </ul>
           </div>
           <div className="m-f-col">

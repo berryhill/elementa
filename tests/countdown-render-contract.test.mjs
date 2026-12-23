@@ -27,7 +27,7 @@ test('Monolith 03D festival content enforces 3-day MiEventos passes and avoids f
   }
 });
 
-test('Monolith 03D roster, 4-element schedule, and hero reel stay complete and ordered (artists above venues)', () => {
+test('Monolith 03D roster, 4-element venues, and hero reel omit per-artist set times, dates, and stage assignments', () => {
   assert.equal(heroSlides.length, 5);
   assert.deepEqual(headliners.map(a => a.name), ['Luis Radio', 'Topper', 'TripTease']);
   assert.equal(localArtists.length, 5);
@@ -35,6 +35,19 @@ test('Monolith 03D roster, 4-element schedule, and hero reel stay complete and o
   assert(page.indexOf('id="lineup"') < page.indexOf('id="schedule"'));
   assert(page.indexOf('id="schedule"') < page.indexOf('id="tickets"'));
   assert.match(reel, /prefers-reduced-motion: reduce/);
+
+  const artistText = JSON.stringify({ headliners, localArtists });
+  const scheduleText = JSON.stringify(scheduleRows);
+  for (const forbidden of [/\b(?:16:00|19:00|21:00|01:00|03:00|07:00)\b/, /\b(?:THU|FRI|SAT|JUE|VIE|SÁB)\s*(?:18|19|20)\b/i]) {
+    assert.doesNotMatch(artistText, forbidden);
+    assert.doesNotMatch(scheduleText, forbidden);
+  }
+  for (const artist of [...headliners, ...localArtists]) {
+    assert.doesNotMatch(scheduleText, new RegExp(artist.name.replace('.', '\\.'), 'i'));
+  }
+  for (const stage of [/WAO Beach/i, /WAO Jungle/i, /Cuckoo/i, /\bAgua\b/i, /\bTierra\b/i, /\bFuego\b/i, /\bAire\b/i]) {
+    assert.doesNotMatch(artistText, stage);
+  }
 });
 
 test('server snapshots remain JSON-serializable before and after release', () => {
