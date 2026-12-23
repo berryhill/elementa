@@ -3,10 +3,11 @@ import {resolve} from 'node:path';
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= resolve('node_modules/.cache/ms-playwright');
 const {chromium}=await import('@playwright/test');
 const base=process.env.PREVIEW_URL || 'http://127.0.0.1:3118';
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
 try {
  for(const lang of ['es','en']) for(const injected of [false,true]) {
   const context=await browser.newContext();
+  await context.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.fulfill({status:200,contentType:'application/javascript',body:''}));
   // Simulate the opt-out extension's DOM mutation before React hydrates.
   if(injected) await context.addInitScript(()=>{
    const apply=()=>{

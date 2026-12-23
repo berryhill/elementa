@@ -1,39 +1,456 @@
 export type Locale = 'es' | 'en';
-export function isLocale(value: string): value is Locale { return value === 'es' || value === 'en'; }
-// Values faithfully inherited from the linked design. Publication approval is a separate gate.
+export type ElementKey = 'agua' | 'tierra' | 'fuego' | 'aire';
+
+export function isLocale(value: string): value is Locale {
+  return value === 'es' || value === 'en';
+}
+
+export interface HeroSlide {
+  src: string;
+  element: ElementKey;
+  accent: string;
+  label: Record<Locale, string>;
+}
+
+export interface Headliner {
+  id: string;
+  name: string;
+  element: ElementKey;
+  image: string;
+  slot: Record<Locale, string>;
+  bio: Record<Locale, string>;
+}
+
+export interface LocalArtist {
+  id: string;
+  name: string;
+  element: ElementKey;
+  image: string;
+  slot: Record<Locale, string>;
+}
+
+export interface ScheduleRow {
+  id: string;
+  element: ElementKey;
+  dateLabel: Record<Locale, string>;
+  venue: string;
+  hours: string;
+  acts: string;
+  image: string;
+  imageAlt: Record<Locale, string>;
+}
+
+export interface TicketTier {
+  id: string;
+  accent: ElementKey;
+  eyebrow: Record<Locale, string>;
+  name: Record<Locale, string>;
+  baseUsd: number;
+  feeUsd: string;
+  totalUsd: string;
+  summary: Record<Locale, string>;
+  modalTitle: Record<Locale, string>;
+  modalPrice: Record<Locale, string>;
+  modalDescription: Record<Locale, string>;
+}
+
 export const festival = {
-  officialName: 'ELEMENTA', editionName: 'ORIGINS 2027',
-  festivalStartDate: '2027-02-19', festivalEndDate: '2027-02-20',
-  announcementAt: '2026-10-15T00:00:00-05:00', announcementTimeZone: 'America/Panama',
-  venue: null, organizer: null, ticketUrl: null, ticketStatus: 'unreleased',
+  officialName: 'ELEMENTA',
+  editionName: 'ORIGINS 2027',
+  festivalStartDate: '2027-02-18',
+  festivalEndDate: '2027-02-20',
+  announcementAt: '2026-10-15T00:00:00-05:00',
+  announcementTimeZone: 'America/Panama',
+  coordinates: '07°25′58″N 80°11′35″W',
+  ticketProvider: 'MiEventos',
+  venue: 'Playa Venao, Panama',
+  organizer: 'ELEMENTA',
+  ticketUrl: null as string | null,
+  ticketStatus: 'unreleased',
 } as const;
+
+export const heroSlides: readonly HeroSlide[] = [
+  {
+    src: '/assets/party-jungle.webp',
+    element: 'fuego',
+    accent: '#ff3619',
+    label: { es: 'Foto 01: WAO Jungle', en: 'Slide 01: WAO Jungle' },
+  },
+  {
+    src: '/assets/tiki-twilight.webp',
+    element: 'agua',
+    accent: '#4CC9C6',
+    label: { es: 'Foto 02: WAO Beach al atardecer', en: 'Slide 02: WAO Beach Twilight' },
+  },
+  {
+    src: '/assets/party-sunset.webp',
+    element: 'tierra',
+    accent: '#7F9F3D',
+    label: { es: 'Foto 03: Atardecer en WAO Beach', en: 'Slide 03: WAO Beach Sunset' },
+  },
+  {
+    src: '/assets/party-sunrise.webp',
+    element: 'fuego',
+    accent: '#ff3619',
+    label: { es: 'Foto 04: Amanecer en Cuckoo’s Nest', en: 'Slide 04: Cuckoo’s Nest Sunrise' },
+  },
+  {
+    src: '/assets/playa-venao.webp',
+    element: 'aire',
+    accent: '#E5E1D6',
+    label: { es: 'Foto 05: Costa de Playa Venao', en: 'Slide 05: Playa Venao Coast' },
+  },
+];
+
+export const headliners: readonly Headliner[] = [
+  {
+    id: 'luis-radio',
+    name: 'Luis Radio',
+    element: 'fuego',
+    image: '/assets/artists/luis-radio.webp',
+    slot: {
+      es: 'SÁB 20 · CUCKOO’S NEST · FUEGO · 19:00–07:00',
+      en: 'SAT 20 · CUCKOO’S NEST · FUEGO · 19:00–07:00',
+    },
+    bio: {
+      es: 'Fundador de Groovebom Records, histórico residente de Goa Club Roma y referente durante 8 años en SunceBeat Festival.',
+      en: 'Groovebom Records founder, longtime Goa Club Rome resident & 8-year SunceBeat Festival staple.',
+    },
+  },
+  {
+    id: 'topper',
+    name: 'Topper',
+    element: 'fuego',
+    image: '/assets/artists/topper.webp',
+    slot: {
+      es: 'SÁB 20 · CUCKOO’S NEST · FUEGO · 19:00–07:00',
+      en: 'SAT 20 · CUCKOO’S NEST · FUEGO · 19:00–07:00',
+    },
+    bio: {
+      es: 'Nacido en Turín, residente en Club der Visionäre de Berlín desde 2009 y artista clave de Sleep is Commercial.',
+      en: 'Turin-born, Berlin Club der Visionäre resident since 2009 and Sleep is Commercial core artist.',
+    },
+  },
+  {
+    id: 'triptease',
+    name: 'TripTease',
+    element: 'tierra',
+    image: '/assets/artists/triptease.webp',
+    slot: {
+      es: 'VIE 19 · WAO JUNGLE · TIERRA · 21:00–03:00',
+      en: 'FRI 19 · WAO JUNGLE · TIERRA · 21:00–03:00',
+    },
+    bio: {
+      es: 'Cuarteto de Berlín y Turín de improvisación en vivo con hardware, sintetizadores y guitarra.',
+      en: 'Four-piece Berlin/Turin live hardware, synth, and guitar improvisation collective.',
+    },
+  },
+];
+
+export const localArtists: readonly LocalArtist[] = [
+  {
+    id: 'joel',
+    name: 'JO.EL',
+    element: 'aire',
+    image: '/assets/artists/joel.webp',
+    slot: { es: 'Sáb 20 · Aire', en: 'Sat 20 · Aire' },
+  },
+  {
+    id: 'funky-josh',
+    name: 'Funky Josh',
+    element: 'tierra',
+    image: '/assets/artists/funky-josh.webp',
+    slot: { es: 'Vie 19 · Tierra', en: 'Fri 19 · Tierra' },
+  },
+  {
+    id: 'victor-laeme',
+    name: 'Victor Laeme',
+    element: 'fuego',
+    image: '/assets/artists/victor-laeme.webp',
+    slot: { es: 'Sáb 20 · Fuego', en: 'Sat 20 · Fuego' },
+  },
+  {
+    id: 'shio',
+    name: 'SHIO',
+    element: 'aire',
+    image: '/assets/artists/shio.webp',
+    slot: { es: 'Sáb 20 · Aire', en: 'Sat 20 · Aire' },
+  },
+  {
+    id: 'editek',
+    name: 'EDITEK',
+    element: 'fuego',
+    image: '/assets/artists/editek.webp',
+    slot: { es: 'Sáb 20 · Fuego', en: 'Sat 20 · Fuego' },
+  },
+];
+
+export const scheduleRows: readonly ScheduleRow[] = [
+  {
+    id: 'agua',
+    element: 'agua',
+    dateLabel: { es: 'JUE 18.02 · AGUA', en: 'THU 18.02 · AGUA' },
+    venue: 'WAO Beach',
+    hours: '16:00 — 01:00',
+    acts: 'DJ Takeover',
+    image: '/assets/party-sunset.webp',
+    imageAlt: { es: 'WAO Beach en Playa Venao', en: 'WAO Beach in Playa Venao' },
+  },
+  {
+    id: 'tierra',
+    element: 'tierra',
+    dateLabel: { es: 'VIE 19.02 · TIERRA', en: 'FRI 19.02 · TIERRA' },
+    venue: 'WAO Jungle',
+    hours: '21:00 — 03:00',
+    acts: 'TripTease (Live) / Funky Josh',
+    image: '/assets/party-jungle.webp',
+    imageAlt: { es: 'WAO Jungle en Playa Venao', en: 'WAO Jungle in Playa Venao' },
+  },
+  {
+    id: 'fuego',
+    element: 'fuego',
+    dateLabel: { es: 'SÁB 20.02 · FUEGO', en: 'SAT 20.02 · FUEGO' },
+    venue: 'Cuckoo’s Nest',
+    hours: '19:00 — 07:00',
+    acts: 'Luis Radio / Topper / Victor Laeme / EDITEK',
+    image: '/assets/party-sunrise.webp',
+    imageAlt: { es: 'Cuckoo’s Nest escenario Fuego', en: 'Cuckoo’s Nest Fuego stage' },
+  },
+  {
+    id: 'aire',
+    element: 'aire',
+    dateLabel: { es: 'SÁB 20.02 · AIRE', en: 'SAT 20.02 · AIRE' },
+    venue: 'Cuckoo’s Nest',
+    hours: '21:00 — 03:00',
+    acts: 'JO.EL / SHIO',
+    image: '/assets/tiki-twilight.webp',
+    imageAlt: { es: 'Cuckoo’s Nest escenario Aire', en: 'Cuckoo’s Nest Aire stage' },
+  },
+];
+
+export const ticketTiers: readonly TicketTier[] = [
+  {
+    id: 'tier-1',
+    accent: 'agua',
+    eyebrow: { es: 'TIER 1 · PRIMERAS 100 ENTRADAS', en: 'TIER 1 · FIRST 100 TICKETS' },
+    name: { es: 'Tier 1 — Pase 3 Días', en: 'Tier 1 — 3-Day Pass' },
+    baseUsd: 93,
+    feeUsd: '6.15',
+    totalUsd: '99.15',
+    summary: {
+      es: 'Primeras 100 entradas · Las 3 noches en WAO Beach (Agua), WAO Jungle (Tierra) y Cuckoo’s Nest (Fuego y Aire)',
+      en: 'First 100 tickets · All 3 nights across WAO Beach (Agua), WAO Jungle (Tierra) & Cuckoo’s Nest (Fuego & Aire)',
+    },
+    modalTitle: {
+      es: 'Tier 1 — Pase Completo 3 Días (Primeras 100)',
+      en: 'Tier 1 — Full 3-Day Pass (First 100)',
+    },
+    modalPrice: {
+      es: '$99.15 USD ($93.00 + $6.15 cargo)',
+      en: '$99.15 USD ($93.00 + $6.15 fee)',
+    },
+    modalDescription: {
+      es: 'Primeras 100 entradas. Incluye las 3 noches, 3 sedes y 4 fiestas elementales (18–20 feb 2027). Base $93.00 + $6.15 cargo de servicio MiEventos.',
+      en: 'First 100 tickets. Includes all 3 nights, 3 venues & 4 elemental stages (Feb 18–20, 2027). Base $93.00 + $6.15 MiEventos service fee.',
+    },
+  },
+  {
+    id: 'tier-2',
+    accent: 'tierra',
+    eyebrow: { es: 'TIER 2 · HASTA 31/01/2027', en: 'TIER 2 · UNTIL 31/01/2027' },
+    name: { es: 'Tier 2 — Pase 3 Días', en: 'Tier 2 — 3-Day Pass' },
+    baseUsd: 141,
+    feeUsd: '8.55',
+    totalUsd: '149.55',
+    summary: {
+      es: 'Después de las primeras 100 entradas hasta el 31 de enero de 2027 · Acceso completo de 3 días en las 3 sedes',
+      en: 'After first 100 tickets through Jan 31, 2027 · Complete 3-day admission across all 3 venues',
+    },
+    modalTitle: {
+      es: 'Tier 2 — Pase Completo 3 Días (Hasta 31 Ene 2027)',
+      en: 'Tier 2 — Full 3-Day Pass (Until Jan 31, 2027)',
+    },
+    modalPrice: {
+      es: '$149.55 USD ($141.00 + $8.55 cargo)',
+      en: '$149.55 USD ($141.00 + $8.55 fee)',
+    },
+    modalDescription: {
+      es: 'Disponible tras las primeras 100 entradas hasta el 31 de enero de 2027. Acceso completo de 3 noches en Playa Venao. Base $141.00 + $8.55 cargo MiEventos.',
+      en: 'After first 100 tickets until Jan 31, 2027. Complete 3-night festival access across Playa Venao. Base $141.00 + $8.55 MiEventos service fee.',
+    },
+  },
+  {
+    id: 'tier-3',
+    accent: 'fuego',
+    eyebrow: { es: 'TIER 3 · DESDE 01/02/2027', en: 'TIER 3 · FROM 01/02/2027' },
+    name: { es: 'Tier 3 — Pase 3 Días', en: 'Tier 3 — 3-Day Pass' },
+    baseUsd: 188,
+    feeUsd: '10.90',
+    totalUsd: '198.90',
+    summary: {
+      es: 'Etapa final desde el 1 de febrero de 2027 · Admisión completa de 3 noches en WAO Beach, WAO Jungle y Cuckoo’s Nest',
+      en: 'Final release starting Feb 1, 2027 · Full 3-night admission across WAO Beach, WAO Jungle & Cuckoo’s Nest',
+    },
+    modalTitle: {
+      es: 'Tier 3 — Pase Completo 3 Días (Desde 1 Feb 2027)',
+      en: 'Tier 3 — Full 3-Day Pass (From Feb 1, 2027)',
+    },
+    modalPrice: {
+      es: '$198.90 USD ($188.00 + $10.90 cargo)',
+      en: '$198.90 USD ($188.00 + $10.90 fee)',
+    },
+    modalDescription: {
+      es: 'Etapa final desde el 1 de febrero de 2027. Acceso completo de 3 noches en las 3 sedes de Playa Venao. Base $188.00 + $10.90 cargo MiEventos.',
+      en: 'Final release starting Feb 1, 2027. Full 3-night festival access across all 3 Playa Venao venues. Base $188.00 + $10.90 MiEventos service fee.',
+    },
+  },
+];
+
 export const copy = {
- es: {
-  essence:'Un festival de música electrónica con raíces en Playa Venao, Panamá.', festivalLabel:'EL FESTIVAL', dates:'19–20 de febrero de 2027', location:'Playa Venao, Panamá',
-  countdown:'El lineup y las entradas llegan en', units:['Días','Horas','Minutos','Segundos'], releaseDate:'15 de octubre de 2026',
-  releaseTime:'15 de octubre de 2026, 00:00, hora de Panamá (UTC−5).', pending:'Próximamente, todos los detalles.', releaseHeading:'Lineup y entradas',
-  description:'Música electrónica junto al Pacífico. 19–20 de febrero de 2027. Lineup y entradas: 15 de octubre.',
-  language:'Idioma', credit:'Fotografía', pause:'Pausar movimiento', resume:'Activar movimiento',
-  pauseLabel:'Pausar movimiento y actualizaciones del contador', resumeLabel:'Reanudar movimiento y contador',
-  cta:'Quiero recibir novedades', signupTitle:'Sigue cerca de ELEMENTA.', intro:'Recibe el lineup, la apertura de entradas, las novedades del festival y las promociones en tu correo.',
-  email:'Correo electrónico', consent:'Me interesa recibir novedades de ELEMENTA sobre el lineup, las entradas, el festival y las promociones.',
-  privacy:'Al suscribirte, guardamos tu correo, idioma y consentimiento para enviarte novedades y promociones de ELEMENTA. No guardamos tu dirección IP con la suscripción.',
-  submit:'Unirme a la lista', close:'Cerrar', result:'Te hemos añadido a nuestra lista de correo.', thanks:'Gracias por seguir cerca de ELEMENTA.',
-  sending:'Enviando…', error:'No pudimos confirmar tu suscripción. Inténtalo de nuevo.',
-  noScript:'Activa JavaScript para abrir el formulario de suscripción.', back:'Volver a ELEMENTA',
- },
- en: {
-  essence:'An electronic music festival rooted in Playa Venao, Panama.', festivalLabel:'THE FESTIVAL', dates:'February 19–20, 2027', location:'Playa Venao, Panama',
-  countdown:'Lineup & tickets release in', units:['Days','Hours','Minutes','Seconds'], releaseDate:'October 15, 2026',
-  releaseTime:'October 15, 2026, 00:00, Panama time (UTC−5).', pending:'Full details coming soon.', releaseHeading:'Lineup & tickets',
-  description:'Electronic music by the Pacific. February 19–20, 2027. Lineup and tickets: October 15.',
-  language:'Language', credit:'Photography', pause:'Pause motion', resume:'Enable motion',
-  pauseLabel:'Pause motion and countdown updates', resumeLabel:'Resume motion and countdown',
-  cta:'Keep me updated', signupTitle:'Stay close to ELEMENTA.', intro:'Get the lineup, ticket release, festival news and promotions in your inbox.',
-  email:'Email address', consent:'I am interested in ELEMENTA lineup and ticket updates, festival news and promotions.',
-  privacy:'When you subscribe, we store your email, language and consent for ELEMENTA updates and promotions. We do not store your IP address with your subscription.',
-  submit:'Join the list', close:'Close', result:'You have been added to our mailing list.', thanks:'Thanks for staying close to ELEMENTA.',
-  sending:'Sending…', error:'We could not confirm your subscription. Please try again.',
-  noScript:'Enable JavaScript to open the signup form.', back:'Back to ELEMENTA',
- }
+  es: {
+    essence: 'Un festival de música electrónica con raíces en Playa Venao, Panamá.',
+    festivalLabel: 'EL FESTIVAL',
+    dates: '18–20 de febrero de 2027',
+    location: 'Playa Venao, Panamá',
+    countdown: 'El lineup y las entradas llegan en',
+    units: ['Días', 'Horas', 'Minutos', 'Segundos'],
+    releaseDate: '15 de octubre de 2026',
+    releaseTime: '15 de octubre de 2026, 00:00, hora de Panamá (UTC−5).',
+    pending: 'Próximamente, todos los detalles.',
+    releaseHeading: 'Lineup y entradas',
+    description:
+      'ELEMENTA ORIGINS 2027 en Playa Venao, Panamá. 18–20 de febrero de 2027. 3 sedes, 4 elementos: Luis Radio, Topper, TripTease Live y favoritos de Panamá.',
+    language: 'Idioma',
+    credit: 'Fotografía',
+    pause: 'Pausar movimiento',
+    resume: 'Activar movimiento',
+    pauseLabel: 'Pausar movimiento y actualizaciones del contador',
+    resumeLabel: 'Reanudar movimiento y contador',
+    cta: 'Quiero recibir novedades',
+    signupTitle: 'Sigue cerca de ELEMENTA.',
+    intro: 'Recibe el enlace de entradas en MiEventos, novedades del festival y promociones en tu correo.',
+    email: 'Correo electrónico',
+    consent: 'Me interesa recibir novedades de ELEMENTA sobre el lineup, las entradas, el festival y las promociones.',
+    privacy:
+      'Al suscribirte, guardamos tu correo, idioma y consentimiento para enviarte novedades y promociones de ELEMENTA. No guardamos tu dirección IP con la suscripción.',
+    submit: 'Unirme a la lista',
+    close: 'Cerrar',
+    result: 'Te hemos añadido a nuestra lista de correo.',
+    thanks: 'Gracias por seguir cerca de ELEMENTA.',
+    sending: 'Enviando…',
+    error: 'No pudimos confirmar tu suscripción. Inténtalo de nuevo.',
+    noScript: 'Activa JavaScript para abrir el formulario de suscripción.',
+    back: 'Volver a ELEMENTA',
+    navLineup: '01 Lineup',
+    navSchedule: '02 Horarios',
+    navPasses: '03 Pases',
+    buyTickets: 'Entradas',
+    buyTicketsArrow: 'Entradas ↗',
+    heroKicker: 'ORIGINS 2027 · 18–20 FEB · PLAYA VENAO, PANAMÁ · PASES 3 DÍAS DESDE $93',
+    heroLines: ['SONIDO.', 'SELVA.', 'PACÍFICO.'] as readonly [string, string, string],
+    metaLineupLabel: 'LINEUP',
+    metaLineupValue: 'Roma, Berlín y Turín + Favoritos de Panamá',
+    metaVenuesLabel: 'SEDES',
+    metaVenuesValue: 'WAO Beach · WAO Jungle · Cuckoo’s Nest',
+    metaPassesLabel: 'PASES (3 DÍAS)',
+    metaPassesValue: 'Tier 1 $93 · Tier 2 $141 · Tier 3 $188',
+    rosterKicker: '01 / ROSTER',
+    rosterHeading: 'HEADLINERS Y FAVORITOS LOCALES',
+    rosterIntro:
+      'Sin ruido decorativo. Retratos de galería poniendo a Luis Radio, Topper y TripTease Live al frente del cartel — cada uno marcado con su elemento oficial ELEMENTA.',
+    scheduleKicker: '02 / HORARIOS Y SEDES',
+    ticketsKicker: '03 / BOLETERÍA · SOLO PASES DE 3 DÍAS · USD',
+    feeFormat: (fee: string, total: string) => `+$${fee} cargo · $${total} total`,
+    ticketDialogEyebrow: 'ELEMENTA ORIGINS 2027 · MIEVENTOS',
+    ticketDialogNote:
+      'Precios base: $93 / $141 / $188 (+ $1.50 + 5% cargo MiEventos → $99.15 / $149.55 / $198.90 total). La compra final se realiza directamente en MiEventos al abrir la taquilla.',
+    ticketDialogExternalCta: 'Continuar a MiEventos ↗',
+    ticketDialogNotifyCta: 'Avisarme al abrir MiEventos',
+    updatesTitle: 'ALERTAS DE TAQUILLA Y LINEUP',
+    updatesBody: 'Recibe el enlace directo de MiEventos y novedades oficiales antes del lanzamiento.',
+    footerSummaryLine1: '07°25′58″N 80°11′35″W · PLAYA VENAO, PANAMÁ',
+    footerSummaryLine2: '18—20 FEB 2027 · AGUA · TIERRA · FUEGO · AIRE.',
+    footerIndexTitle: '01 / Índice',
+    footerVenuesTitle: '02 / Sedes',
+    footerAccessTitle: '03 / Acceso',
+    footerCredits: 'Créditos de fotografía',
+    footerLocaleSwitch: 'English (EN)',
+    footerLegalLeft: '© 2027 ELEMENTA ORIGINS · PLAYA VENAO, PANAMÁ',
+    footerLegalRight: 'SIEMPRE HAY OTRA FORMA · 18+',
+    primaryNavLabel: 'Navegación principal',
+    reelNavLabel: 'Seleccionar fotografía del escenario',
+  },
+  en: {
+    essence: 'An electronic music festival rooted in Playa Venao, Panama.',
+    festivalLabel: 'THE FESTIVAL',
+    dates: 'February 18–20, 2027',
+    location: 'Playa Venao, Panama',
+    countdown: 'Lineup & tickets release in',
+    units: ['Days', 'Hours', 'Minutes', 'Seconds'],
+    releaseDate: 'October 15, 2026',
+    releaseTime: 'October 15, 2026, 00:00, Panama time (UTC−5).',
+    pending: 'Full details coming soon.',
+    releaseHeading: 'Lineup & tickets',
+    description:
+      'ELEMENTA ORIGINS 2027 in Playa Venao, Panama. February 18–20, 2027. 3 venues, 4 elements: Luis Radio, Topper, TripTease Live and Panama favorites.',
+    language: 'Language',
+    credit: 'Photography',
+    pause: 'Pause motion',
+    resume: 'Enable motion',
+    pauseLabel: 'Pause motion and countdown updates',
+    resumeLabel: 'Resume motion and countdown',
+    cta: 'Keep me updated',
+    signupTitle: 'Stay close to ELEMENTA.',
+    intro: 'Get the direct MiEventos ticket link, festival news and promotions in your inbox.',
+    email: 'Email address',
+    consent: 'I am interested in ELEMENTA lineup and ticket updates, festival news and promotions.',
+    privacy:
+      'When you subscribe, we store your email, language and consent for ELEMENTA updates and promotions. We do not store your IP address with your subscription.',
+    submit: 'Join the list',
+    close: 'Close',
+    result: 'You have been added to our mailing list.',
+    thanks: 'Thanks for staying close to ELEMENTA.',
+    sending: 'Sending…',
+    error: 'We could not confirm your subscription. Please try again.',
+    noScript: 'Enable JavaScript to open the signup form.',
+    back: 'Back to ELEMENTA',
+    navLineup: '01 Lineup',
+    navSchedule: '02 Timetable',
+    navPasses: '03 Passes',
+    buyTickets: 'Buy Tickets',
+    buyTicketsArrow: 'Buy Tickets ↗',
+    heroKicker: 'ORIGINS 2027 · FEB 18–20 · PLAYA VENAO, PANAMA · FULL PASSES FROM $93',
+    heroLines: ['SOUND.', 'JUNGLE.', 'PACIFIC.'] as readonly [string, string, string],
+    metaLineupLabel: 'LINEUP',
+    metaLineupValue: 'Rome, Berlin & Turin + Panama Favorites',
+    metaVenuesLabel: 'VENUES',
+    metaVenuesValue: 'WAO Beach · WAO Jungle · Cuckoo’s Nest',
+    metaPassesLabel: 'PASSES (3-DAY)',
+    metaPassesValue: 'Tier 1 $93 · Tier 2 $141 · Tier 3 $188',
+    rosterKicker: '01 / ROSTER',
+    rosterHeading: 'HEADLINERS & LOCAL FAVORITES',
+    rosterIntro:
+      'Zero decorative clutter. Monochrome-to-color gallery portraits putting Luis Radio, Topper, and TripTease Live at the top of the bill — each keyed with its official ELEMENTA mark.',
+    scheduleKicker: '02 / RUNNING ORDER & VENUES',
+    ticketsKicker: '03 / BOX OFFICE · 3-DAY PASSES ONLY · USD',
+    feeFormat: (fee: string, total: string) => `+$${fee} fee · $${total} total`,
+    ticketDialogEyebrow: 'ELEMENTA ORIGINS 2027 · MIEVENTOS',
+    ticketDialogNote:
+      'Base prices: $93 / $141 / $188 (+ $1.50 + 5% MiEventos service fee → $99.15 / $149.55 / $198.90 total). Checkout links directly to MiEventos once live sales open.',
+    ticketDialogExternalCta: 'Continue to MiEventos ↗',
+    ticketDialogNotifyCta: 'Notify me when MiEventos opens',
+    updatesTitle: 'TICKET DROP & FESTIVAL UPDATES',
+    updatesBody: 'Get the direct MiEventos ticket link and official announcements before release.',
+    footerSummaryLine1: '07°25′58″N 80°11′35″W · PLAYA VENAO, PANAMA',
+    footerSummaryLine2: '18—20 FEB 2027 · AGUA · TIERRA · FUEGO · AIRE.',
+    footerIndexTitle: '01 / Index',
+    footerVenuesTitle: '02 / Venues',
+    footerAccessTitle: '03 / Access',
+    footerCredits: 'Photography credits',
+    footerLocaleSwitch: 'Español (ES)',
+    footerLegalLeft: '© 2027 ELEMENTA ORIGINS · PLAYA VENAO, PANAMA',
+    footerLegalRight: 'SIEMPRE HAY OTRA FORMA · 18+',
+    primaryNavLabel: 'Primary navigation',
+    reelNavLabel: 'Select hero venue photo',
+  },
 } as const;

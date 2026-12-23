@@ -3,10 +3,12 @@ import { resolve } from 'node:path';
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= resolve('node_modules/.cache/ms-playwright');
 const { chromium, expect } = await import('@playwright/test');
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3120';
-const browser = await chromium.launch();
+const browser = await chromium.launch({...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
 try {
   for (const lang of ['es', 'en']) {
-    const page = await browser.newPage();
+    const context = await browser.newContext();
+    await context.route('**/*', r => new URL(r.request().url()).origin === new URL(base).origin ? r.continue() : r.fulfill({ status: 200, contentType: 'application/javascript', body: '' }));
+    const page = await context.newPage();
     await page.goto(`${base}/${lang}`);
     await page.locator('#email-open').click();
     const email = page.locator('#email-address');
@@ -65,6 +67,6 @@ try {
     await expect(email).toHaveValue('new@example.invalid');
     await expect(submit).toBeEnabled();
     console.log(`PASS ${lang}: API payload, pending guard, failure/retry/success, close cancellation, timeout`);
-    await page.close();
+    await context.close();
   }
 } finally { await browser.close(); }
