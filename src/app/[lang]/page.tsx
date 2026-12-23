@@ -1,38 +1,212 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { copy, festival, isLocale } from '@/content/festival';
+import {
+  copy,
+  festival,
+  headliners,
+  isLocale,
+  localArtists,
+  scheduleRows,
+} from '@/content/festival';
 import { getSiteConfig, serializeJsonLd } from '@/lib/site';
-import Countdown from '@/components/Countdown';
+import { localizedMetadata, supportedLocales } from '@/lib/localization';
+import ElementMark from '@/components/ElementMark';
+import HeroReel from '@/components/HeroReel';
+import TicketBoxOffice from '@/components/TicketBoxOffice';
 import Signup from '@/components/Signup';
-import SectionEntrance from '@/components/SectionEntrance';
-import { countdownValues } from '@/lib/countdown';
-import {localizedMetadata,supportedLocales} from '@/lib/localization';
+
 export const dynamicParams = false;
 export function generateStaticParams() { return supportedLocales.map(lang=>({lang})); }
+
 export async function generateMetadata({params}:{params:Promise<{lang:string}>}):Promise<Metadata> {
   const {lang} = await params; if (!isLocale(lang)) notFound();
-  const t=copy[lang], {origin,indexable}=getSiteConfig();
-  const title=`${festival.officialName} ${festival.editionName} | ${t.location}`;
-  return localizedMetadata({lang,title,description:t.description,origin,indexable});
+  const t = copy[lang], {origin, indexable} = getSiteConfig();
+  const title = `${festival.officialName} ${festival.editionName} | ${t.location}`;
+  return localizedMetadata({lang, title, description: t.description, origin, indexable});
 }
+
 export default async function Landing({params}:{params:Promise<{lang:string}>}) {
-  const {lang}=await params; if(!isLocale(lang)) notFound();
-  const t=copy[lang], {origin,indexable}=getSiteConfig();
-  return <>
-    <link rel="preload" href="/assets/playa-venao.webp" as="image" />
-    <div className="world" aria-hidden="true"><div className="coast scene"><img id="coast" src="/assets/playa-venao.webp" alt="" fetchPriority="high" /></div><div className="tide"/><div className="veil"/><div className="grain"/></div>
-    <header><nav className="languages" aria-label={t.language}><a id="es" href="/es" lang="es" hrefLang="es" aria-current={lang==='es'?'page':undefined}>ES</a><span aria-hidden="true">/</span><a id="en" href="/en" lang="en" hrefLang="en" aria-current={lang==='en'?'page':undefined}>EN</a></nav></header>
-    <main id="main" tabIndex={-1}><div className="composition">
-      <div className="brand"><h1 aria-label={`${festival.officialName} ${festival.editionName}`}><img id="emblem" src="/assets/elementa-emblem.png" width="88" height="86" alt="" aria-hidden="true"/><img id="logo" src="/assets/elementa-wordmark.png" width="1096" height="111" alt="ELEMENTA"/></h1><p className="chapter detail">{festival.editionName}</p></div>
-      <p className="essence detail">{t.essence}</p>
-      <div className="festival detail"><p id="festival-dates">{t.dates}</p><p className="destination">{t.location}</p></div>
-      <div className="release detail"><div className="hairline" aria-hidden="true"><span/><i/><span/></div>
-        <Countdown lang={lang} initialValues={countdownValues(festival.announcementAt, Date.now())}/>
-        <p id="release-date" className="release-copy"><time dateTime={festival.announcementAt}>{t.releaseDate}</time></p>
-        <p className="sr-only" id="release-time">{t.releaseTime}</p><Signup lang={lang}/>
+  const {lang} = await params; if (!isLocale(lang)) notFound();
+  const t = copy[lang], {origin, indexable} = getSiteConfig();
+  const checkoutUrl = process.env.NEXT_PUBLIC_MIEVENTOS_URL || undefined;
+  const otherLang = lang === 'es' ? 'en' : 'es';
+
+  return (
+    <div className="monolith-page">
+      <link rel="preload" href="/assets/party-jungle.webp" as="image" />
+      <div className="m-el-hairline" aria-hidden="true">
+        <span className="ag" />
+        <span className="ti" />
+        <span className="fu" />
+        <span className="ai" />
       </div>
-    </div></main>
-    <SectionEntrance />
-    {indexable && origin && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd({'@context':'https://schema.org','@type':'WebSite','@id':`${origin}/#website`,name:festival.officialName,url:origin,inLanguage:supportedLocales})}}/>}
-  </>;
+
+      <header className="m-header">
+        <a className="m-brand-link" href={`/${lang}`} aria-label={`${festival.officialName} ${festival.editionName}`}>
+          <img id="logo" className="wm" src="/assets/elementa-wordmark.png" width={1096} height={111} alt="ELEMENTA" />
+        </a>
+        <span className="m-coords">{festival.coordinates} · PLAYA VENAO</span>
+        <div className="m-header-right">
+          <nav className="m-nav" aria-label={t.primaryNavLabel}>
+            <a href="#lineup">{t.navLineup}</a>
+            <a href="#schedule">{t.navSchedule}</a>
+            <a href="#tickets">{t.navPasses}</a>
+          </nav>
+          <nav className="languages" aria-label={t.language}>
+            <a id="es" href="/es" lang="es" hrefLang="es" aria-current={lang==='es'?'page':undefined}>ES</a>
+            <span aria-hidden="true">/</span>
+            <a id="en" href="/en" lang="en" hrefLang="en" aria-current={lang==='en'?'page':undefined}>EN</a>
+          </nav>
+          <a className="m-cta sm" href="#tickets">{t.buyTickets}</a>
+        </div>
+      </header>
+
+      <main id="main" tabIndex={-1}>
+        <section className="m-hero" id="top" aria-labelledby="hero-heading">
+          <HeroReel lang={lang} />
+          <div className="m-hero-inner">
+            <p className="m-kicker" id="festival-dates">{t.heroKicker}</p>
+            <h1 id="hero-heading" className="m-h1">
+              {t.heroLines[0]}
+              <br />
+              {t.heroLines[1]}
+              <br />
+              {t.heroLines[2]}
+            </h1>
+            <div className="m-hero-foot">
+              <div>
+                <div className="m-meta-lbl">{t.metaLineupLabel}</div>
+                <div className="m-meta-val">{t.metaLineupValue}</div>
+              </div>
+              <div>
+                <div className="m-meta-lbl">{t.metaVenuesLabel}</div>
+                <div className="m-meta-val">{t.metaVenuesValue}</div>
+              </div>
+              <div>
+                <div className="m-meta-lbl">{t.metaPassesLabel}</div>
+                <div className="m-meta-val">{t.metaPassesValue}</div>
+              </div>
+              <a className="m-cta" href="#tickets">{t.buyTicketsArrow}</a>
+            </div>
+          </div>
+        </section>
+
+        <section className="m-sec" id="lineup" aria-labelledby="lineup-heading">
+          <div className="m-sec-head">
+            <div>
+              <p className="m-kicker m-kicker-tight">{t.rosterKicker}</p>
+              <h2 id="lineup-heading">{t.rosterHeading}</h2>
+            </div>
+            <p>{t.rosterIntro}</p>
+          </div>
+
+          <div className="m-head-gallery">
+            {headliners.map(artist => (
+              <article key={artist.id} className={`m-art ${artist.element}`}>
+                <div className="m-art-frame">
+                  <img src={artist.image} alt={artist.name} width={640} height={746} />
+                </div>
+                <div className="sub">
+                  <ElementMark element={artist.element} />
+                  <span>{artist.slot[lang]}</span>
+                </div>
+                <h3>{artist.name}</h3>
+                <p>{artist.bio[lang]}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="m-locals-row">
+            {localArtists.map(artist => (
+              <div key={artist.id} className={`m-loc-item ${artist.element}`}>
+                <img src={artist.image} alt={artist.name} width={400} height={400} />
+                <strong>{artist.name}</strong>
+                <span>{artist.slot[lang]}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="m-sec m-sec-compact" id="schedule" aria-labelledby="schedule-heading">
+          <h2 id="schedule-heading" className="m-kicker m-kicker-h2">{t.scheduleKicker}</h2>
+          <div className="m-matrix">
+            {scheduleRows.map(row => (
+              <div key={row.id} className={`m-m-row ${row.element}`}>
+                <div className="date">
+                  <ElementMark element={row.element} />
+                  <span>{row.dateLabel[lang]}</span>
+                </div>
+                <div className="venue">{row.venue}</div>
+                <div className="hrs">{row.hours}</div>
+                <div className="acts">{row.acts}</div>
+                <img src={row.image} alt={row.imageAlt[lang]} width={400} height={156} />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="m-sec m-sec-compact" id="tickets" aria-labelledby="tickets-heading">
+          <h2 id="tickets-heading" className="m-kicker m-kicker-h2">{t.ticketsKicker}</h2>
+          <TicketBoxOffice lang={lang} checkoutUrl={checkoutUrl} />
+          <div className="m-updates-band">
+            <div>
+              <p className="m-updates-lbl">{t.updatesTitle}</p>
+              <p className="m-updates-copy">{t.updatesBody}</p>
+            </div>
+            <Signup lang={lang} />
+          </div>
+        </section>
+      </main>
+
+      <footer className="m-footer">
+        <div className="m-el-hairline" aria-hidden="true">
+          <span className="ag" />
+          <span className="ti" />
+          <span className="fu" />
+          <span className="ai" />
+        </div>
+        <div className="m-f-grid">
+          <div>
+            <img className="wm" src="/assets/elementa-wordmark.png" width={1096} height={111} alt="ELEMENTA" />
+            <p>
+              {t.footerSummaryLine1}
+              <br />
+              {t.footerSummaryLine2}
+            </p>
+            <a className="m-cta sm" href="#tickets">{t.buyTicketsArrow}</a>
+          </div>
+          <div className="m-f-col">
+            <h3>{t.footerIndexTitle}</h3>
+            <ul>
+              <li><a href="#lineup">{t.navLineup}</a></li>
+              <li><a href="#schedule">{t.navSchedule}</a></li>
+              <li><a href="#tickets">{t.navPasses}</a></li>
+              <li><a href={`/${otherLang}`}>{t.footerLocaleSwitch}</a></li>
+            </ul>
+          </div>
+          <div className="m-f-col">
+            <h3>{t.footerVenuesTitle}</h3>
+            <ul>
+              <li><a href="#schedule">18.02 · WAO Beach (Agua)</a></li>
+              <li><a href="#schedule">19.02 · WAO Jungle (Tierra)</a></li>
+              <li><a href="#schedule">20.02 · Cuckoo’s Nest (Fuego &amp; Aire)</a></li>
+            </ul>
+          </div>
+          <div className="m-f-col">
+            <h3>{t.footerAccessTitle}</h3>
+            <ul>
+              <li><a href="#tickets">{festival.ticketProvider}</a></li>
+              <li><a href={`/${lang}/credits`}>{t.footerCredits}</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="m-f-bot">
+          <span>{t.footerLegalLeft}</span>
+          <span>{t.footerLegalRight}</span>
+        </div>
+      </footer>
+
+      {indexable && origin && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd({'@context':'https://schema.org','@type':'WebSite','@id':`${origin}/#website`,name:festival.officialName,url:origin,inLanguage:supportedLocales})}}/>}
+    </div>
+  );
 }

@@ -40,8 +40,8 @@ export function localizedMetadata({lang,title,description,origin,indexable,page=
     url: `${shareOrigin}/assets/elementa-social-${lang}-v1.jpg`,
     width: 1200, height: 630, type: 'image/jpeg',
     alt: lang === 'es'
-      ? 'ELEMENTA ORIGINS 2027 · 19–20 de febrero de 2027 · Playa Venao, Panamá'
-      : 'ELEMENTA ORIGINS 2027 · February 19–20, 2027 · Playa Venao, Panama',
+      ? 'ELEMENTA ORIGINS 2027 · 18–20 de febrero de 2027 · Playa Venao, Panamá'
+      : 'ELEMENTA ORIGINS 2027 · February 18–20, 2027 · Playa Venao, Panama',
   } : undefined;
   const displayTitle = title;
   return {

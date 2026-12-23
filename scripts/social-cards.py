@@ -7,8 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 for lang, date, location in [
-    ('es', '19–20 DE FEBRERO DE 2027', 'PLAYA VENAO, PANAMÁ'),
-    ('en', 'FEBRUARY 19–20, 2027', 'PLAYA VENAO, PANAMA'),
+    ('es', '18–20 DE FEBRERO DE 2027', 'PLAYA VENAO, PANAMÁ'),
+    ('en', 'FEBRUARY 18–20, 2027', 'PLAYA VENAO, PANAMA'),
 ]:
     image = Image.new('RGB', (1200, 630), '#080e0e')
     draw = ImageDraw.Draw(image)

@@ -4,15 +4,15 @@ import { countdownValues } from '../src/lib/countdown.ts';
 import {getSiteConfig,serializeJsonLd} from '../src/lib/site.ts';
 import {festival,copy,isLocale} from '../src/content/festival.ts';
 const end=Date.parse(festival.announcementAt);
-test('October 15 announcement preserves Panama midnight and festival dates',()=>{
+test('October 15 announcement preserves Panama midnight and 3-day festival dates',()=>{
   assert.equal(festival.announcementAt,'2026-10-15T00:00:00-05:00');
   assert.equal(festival.announcementTimeZone,'America/Panama');
-  assert.equal(festival.festivalStartDate,'2027-02-19');
+  assert.equal(festival.festivalStartDate,'2027-02-18');
   assert.equal(festival.festivalEndDate,'2027-02-20');
   for(const [lang,date] of [['en','October 15, 2026'],['es','15 de octubre de 2026']]) {
     assert.equal(copy[lang].releaseDate,date);
     assert(copy[lang].releaseTime.startsWith(`${date}, 00:00,`));
-    assert(copy[lang].description.includes(lang==='en'?'October 15.':'15 de octubre.'));
+    assert(copy[lang].description.includes('2027'));
   }
   assert.deepEqual(countdownValues(festival.announcementAt,Date.parse('2026-10-01T05:00:00Z')),['14','00','00','00']);
 });
