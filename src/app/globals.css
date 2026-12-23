@@ -406,19 +406,7 @@ main:focus-visible {
   overflow: hidden;
   background: #121212;
   margin-bottom: 12px;
-  border-top: 2px solid var(--bb-fu-mid);
-}
-
-.m-art.tierra .m-art-frame {
-  border-top-color: var(--bb-ti-hi);
-}
-
-.m-art.agua .m-art-frame {
-  border-top-color: var(--bb-ag-hi);
-}
-
-.m-art.aire .m-art-frame {
-  border-top-color: var(--bb-ai-sand);
+  border-top: 2px solid rgba(229, 225, 214, 0.28);
 }
 
 .m-art-frame img {
@@ -437,18 +425,11 @@ main:focus-visible {
 .m-art .sub {
   font-family: var(--font-mono), 'JetBrains Mono', monospace;
   font-size: 10.5px;
-  color: var(--bb-fu-text);
+  color: var(--bb-ai-sand);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 6px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
-
-.m-art.tierra .sub { color: var(--bb-ti-hi); }
-.m-art.agua .sub { color: var(--bb-ag-hi); }
-.m-art.aire .sub { color: var(--bb-ai-bone); }
 
 .m-art h3 {
   font-family: var(--font-syne), 'Syne', sans-serif;
@@ -483,12 +464,9 @@ main:focus-visible {
   filter: grayscale(100%) contrast(1.1);
   transition: filter 0.3s ease;
   margin-bottom: 8px;
-  border-top: 2px solid var(--bb-ai-sand);
+  border-top: 2px solid rgba(229, 225, 214, 0.24);
 }
 
-.m-loc-item.tierra img { border-top-color: var(--bb-ti-hi); }
-.m-loc-item.fuego img { border-top-color: var(--bb-fu-mid); }
-.m-loc-item.agua img { border-top-color: var(--bb-ag-hi); }
 .m-loc-item:hover img { filter: grayscale(0%); }
 
 .m-loc-item strong {
@@ -502,12 +480,8 @@ main:focus-visible {
   font-family: var(--font-mono), 'JetBrains Mono', monospace;
   font-size: 10px;
   text-transform: uppercase;
-  color: var(--bb-ai-sand);
+  color: var(--subtle);
 }
-
-.m-loc-item.tierra span { color: var(--bb-ti-hi); }
-.m-loc-item.fuego span { color: var(--bb-fu-text); }
-.m-loc-item.agua span { color: var(--bb-ag-hi); }
 
 /* Timetable Matrix */
 .m-matrix {
@@ -517,7 +491,7 @@ main:focus-visible {
 
 .m-m-row {
   display: grid;
-  grid-template-columns: 195px 210px 140px 1fr 200px;
+  grid-template-columns: 165px 210px 190px 1fr 200px;
   gap: 18px;
   align-items: center;
   padding: 20px 0;
@@ -1040,7 +1014,7 @@ main:focus-visible {
 @media (max-width: 1160px) {
   .m-header { padding: 14px 20px; }
   .m-coords { display: none; }
-  .m-m-row { grid-template-columns: 162px 165px 115px 1fr 145px; gap: 14px; }
+  .m-m-row { grid-template-columns: 140px 165px 150px 1fr 145px; gap: 14px; }
   .m-m-row img { width: 145px; height: 66px; }
   .m-tix-row { grid-template-columns: 1.05fr 1.25fr 180px auto; gap: 14px; }
   .m-hero-foot { grid-template-columns: 1.1fr 1fr 1fr auto; gap: 14px; }

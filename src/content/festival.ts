@@ -15,27 +15,25 @@ export interface HeroSlide {
 export interface Headliner {
   id: string;
   name: string;
-  element: ElementKey;
   image: string;
-  slot: Record<Locale, string>;
+  origin: Record<Locale, string>;
   bio: Record<Locale, string>;
 }
 
 export interface LocalArtist {
   id: string;
   name: string;
-  element: ElementKey;
   image: string;
-  slot: Record<Locale, string>;
+  origin: Record<Locale, string>;
 }
 
 export interface ScheduleRow {
   id: string;
   element: ElementKey;
-  dateLabel: Record<Locale, string>;
+  elementLabel: Record<Locale, string>;
   venue: string;
-  hours: string;
-  acts: string;
+  setting: Record<Locale, string>;
+  keywords: Record<Locale, string>;
   image: string;
   imageAlt: Record<Locale, string>;
 }
@@ -106,11 +104,10 @@ export const headliners: readonly Headliner[] = [
   {
     id: 'luis-radio',
     name: 'Luis Radio',
-    element: 'fuego',
     image: '/assets/artists/luis-radio.webp',
-    slot: {
-      es: 'SÁB 20 · CUCKOO’S NEST · FUEGO · 19:00–07:00',
-      en: 'SAT 20 · CUCKOO’S NEST · FUEGO · 19:00–07:00',
+    origin: {
+      es: 'ROMA, ITALIA · GROOVEBOM RECORDS',
+      en: 'ROME, ITALY · GROOVEBOM RECORDS',
     },
     bio: {
       es: 'Fundador de Groovebom Records, histórico residente de Goa Club Roma y referente durante 8 años en SunceBeat Festival.',
@@ -120,11 +117,10 @@ export const headliners: readonly Headliner[] = [
   {
     id: 'topper',
     name: 'Topper',
-    element: 'fuego',
     image: '/assets/artists/topper.webp',
-    slot: {
-      es: 'SÁB 20 · CUCKOO’S NEST · FUEGO · 19:00–07:00',
-      en: 'SAT 20 · CUCKOO’S NEST · FUEGO · 19:00–07:00',
+    origin: {
+      es: 'BERLÍN / TURÍN · CLUB DER VISIONÄRE',
+      en: 'BERLIN / TURIN · CLUB DER VISIONÄRE',
     },
     bio: {
       es: 'Nacido en Turín, residente en Club der Visionäre de Berlín desde 2009 y artista clave de Sleep is Commercial.',
@@ -134,11 +130,10 @@ export const headliners: readonly Headliner[] = [
   {
     id: 'triptease',
     name: 'TripTease',
-    element: 'tierra',
     image: '/assets/artists/triptease.webp',
-    slot: {
-      es: 'VIE 19 · WAO JUNGLE · TIERRA · 21:00–03:00',
-      en: 'FRI 19 · WAO JUNGLE · TIERRA · 21:00–03:00',
+    origin: {
+      es: 'BERLÍN / TURÍN · SET EN VIVO',
+      en: 'BERLIN / TURIN · LIVE SET',
     },
     bio: {
       es: 'Cuarteto de Berlín y Turín de improvisación en vivo con hardware, sintetizadores y guitarra.',
@@ -151,37 +146,32 @@ export const localArtists: readonly LocalArtist[] = [
   {
     id: 'joel',
     name: 'JO.EL',
-    element: 'aire',
     image: '/assets/artists/joel.webp',
-    slot: { es: 'Sáb 20 · Aire', en: 'Sat 20 · Aire' },
+    origin: { es: 'Panamá', en: 'Panama' },
   },
   {
     id: 'funky-josh',
     name: 'Funky Josh',
-    element: 'tierra',
     image: '/assets/artists/funky-josh.webp',
-    slot: { es: 'Vie 19 · Tierra', en: 'Fri 19 · Tierra' },
+    origin: { es: 'Panamá', en: 'Panama' },
   },
   {
     id: 'victor-laeme',
     name: 'Victor Laeme',
-    element: 'fuego',
     image: '/assets/artists/victor-laeme.webp',
-    slot: { es: 'Sáb 20 · Fuego', en: 'Sat 20 · Fuego' },
+    origin: { es: 'Panamá', en: 'Panama' },
   },
   {
     id: 'shio',
     name: 'SHIO',
-    element: 'aire',
     image: '/assets/artists/shio.webp',
-    slot: { es: 'Sáb 20 · Aire', en: 'Sat 20 · Aire' },
+    origin: { es: 'Panamá', en: 'Panama' },
   },
   {
     id: 'editek',
     name: 'EDITEK',
-    element: 'fuego',
     image: '/assets/artists/editek.webp',
-    slot: { es: 'Sáb 20 · Fuego', en: 'Sat 20 · Fuego' },
+    origin: { es: 'Panamá', en: 'Panama' },
   },
 ];
 
@@ -189,40 +179,40 @@ export const scheduleRows: readonly ScheduleRow[] = [
   {
     id: 'agua',
     element: 'agua',
-    dateLabel: { es: 'JUE 18.02 · AGUA', en: 'THU 18.02 · AGUA' },
+    elementLabel: { es: '01 · AGUA', en: '01 · AGUA' },
     venue: 'WAO Beach',
-    hours: '16:00 — 01:00',
-    acts: 'DJ Takeover',
+    setting: { es: 'Sesión frente al mar', en: 'Oceanfront Session' },
+    keywords: { es: 'Fluidez · Transformación · Conexión', en: 'Fluidity · Transformation · Connection' },
     image: '/assets/party-sunset.webp',
     imageAlt: { es: 'WAO Beach en Playa Venao', en: 'WAO Beach in Playa Venao' },
   },
   {
     id: 'tierra',
     element: 'tierra',
-    dateLabel: { es: 'VIE 19.02 · TIERRA', en: 'FRI 19.02 · TIERRA' },
+    elementLabel: { es: '02 · TIERRA', en: '02 · TIERRA' },
     venue: 'WAO Jungle',
-    hours: '21:00 — 03:00',
-    acts: 'TripTease (Live) / Funky Josh',
+    setting: { es: 'Pabellón en la selva', en: 'Canopy Pavilion' },
+    keywords: { es: 'Raíces · Presencia · Creación', en: 'Roots · Presence · Creation' },
     image: '/assets/party-jungle.webp',
     imageAlt: { es: 'WAO Jungle en Playa Venao', en: 'WAO Jungle in Playa Venao' },
   },
   {
     id: 'fuego',
     element: 'fuego',
-    dateLabel: { es: 'SÁB 20.02 · FUEGO', en: 'SAT 20.02 · FUEGO' },
+    elementLabel: { es: '03 · FUEGO', en: '03 · FUEGO' },
     venue: 'Cuckoo’s Nest',
-    hours: '19:00 — 07:00',
-    acts: 'Luis Radio / Topper / Victor Laeme / EDITEK',
+    setting: { es: 'Escenario principal', en: 'Main Stage' },
+    keywords: { es: 'Energía · Intensidad · Celebración', en: 'Energy · Intensity · Celebration' },
     image: '/assets/party-sunrise.webp',
     imageAlt: { es: 'Cuckoo’s Nest escenario Fuego', en: 'Cuckoo’s Nest Fuego stage' },
   },
   {
     id: 'aire',
     element: 'aire',
-    dateLabel: { es: 'SÁB 20.02 · AIRE', en: 'SAT 20.02 · AIRE' },
+    elementLabel: { es: '04 · AIRE', en: '04 · AIRE' },
     venue: 'Cuckoo’s Nest',
-    hours: '21:00 — 03:00',
-    acts: 'JO.EL / SHIO',
+    setting: { es: 'Segundo nivel', en: 'Second Floor' },
+    keywords: { es: 'Movimiento · Apertura · Exploración', en: 'Movement · Openness · Exploration' },
     image: '/assets/tiki-twilight.webp',
     imageAlt: { es: 'Cuckoo’s Nest escenario Aire', en: 'Cuckoo’s Nest Aire stage' },
   },
@@ -342,7 +332,7 @@ export const copy = {
     noScript: 'Activa JavaScript para abrir el formulario de suscripción.',
     back: 'Volver a ELEMENTA',
     navLineup: '01 Lineup',
-    navSchedule: '02 Horarios',
+    navSchedule: '02 Sedes',
     navPasses: '03 Pases',
     buyTickets: 'Entradas',
     buyTicketsArrow: 'Entradas ↗',
@@ -357,8 +347,8 @@ export const copy = {
     rosterKicker: '01 / ROSTER',
     rosterHeading: 'HEADLINERS Y FAVORITOS LOCALES',
     rosterIntro:
-      'Sin ruido decorativo. Retratos de galería poniendo a Luis Radio, Topper y TripTease Live al frente del cartel — cada uno marcado con su elemento oficial ELEMENTA.',
-    scheduleKicker: '02 / HORARIOS Y SEDES',
+      'Sin ruido decorativo. Retratos de galería poniendo a Luis Radio, Topper y TripTease Live al frente del cartel — horarios y escenarios por artista próximamente.',
+    scheduleKicker: '02 / SEDES Y CUATRO ELEMENTOS · HORARIOS PRÓXIMAMENTE',
     ticketsKicker: '03 / BOLETERÍA · SOLO PASES DE 3 DÍAS · USD',
     feeFormat: (fee: string, total: string) => `+$${fee} cargo · $${total} total`,
     ticketDialogEyebrow: 'ELEMENTA ORIGINS 2027 · MIEVENTOS',
@@ -415,7 +405,7 @@ export const copy = {
     noScript: 'Enable JavaScript to open the signup form.',
     back: 'Back to ELEMENTA',
     navLineup: '01 Lineup',
-    navSchedule: '02 Timetable',
+    navSchedule: '02 Venues',
     navPasses: '03 Passes',
     buyTickets: 'Buy Tickets',
     buyTicketsArrow: 'Buy Tickets ↗',
@@ -430,8 +420,8 @@ export const copy = {
     rosterKicker: '01 / ROSTER',
     rosterHeading: 'HEADLINERS & LOCAL FAVORITES',
     rosterIntro:
-      'Zero decorative clutter. Monochrome-to-color gallery portraits putting Luis Radio, Topper, and TripTease Live at the top of the bill — each keyed with its official ELEMENTA mark.',
-    scheduleKicker: '02 / RUNNING ORDER & VENUES',
+      'Zero decorative clutter. Monochrome-to-color gallery portraits putting Luis Radio, Topper, and TripTease Live at the top of the bill — daily schedule & set times announced soon.',
+    scheduleKicker: '02 / VENUES & FOUR ELEMENTS · SET TIMES TBA',
     ticketsKicker: '03 / BOX OFFICE · 3-DAY PASSES ONLY · USD',
     feeFormat: (fee: string, total: string) => `+$${fee} fee · $${total} total`,
     ticketDialogEyebrow: 'ELEMENTA ORIGINS 2027 · MIEVENTOS',
