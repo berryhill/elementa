@@ -36,7 +36,7 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
 
   return (
     <div className="monolith-page">
-      <link rel="preload" href="/assets/party-jungle.webp" as="image" />
+      <link rel="preload" href="/assets/venao-hilltop-sunset.webp" as="image" />
       <div className="m-el-hairline" aria-hidden="true">
         <span className="ag" />
         <span className="ti" />
