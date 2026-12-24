@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {chromium} from '@playwright/test';
 import sharp from 'sharp';
 const base=process.env.BASE_URL||'http://localhost:3199';
-const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',headless:true});
+const expectPublic=(process.env.SITE_STAGE||'public')!=='preview';
+const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||process.env.CHROME_PATH||'/usr/bin/google-chrome',headless:true});
 try {
  const context=await browser.newContext({reducedMotion:'reduce'});
  // Never send synthetic analytics hits or third-party scripts.
@@ -12,7 +13,8 @@ try {
   for(const ua of ['Mozilla/5.0','WhatsApp/2.24.7.81 A','facebookexternalhit/1.1']) {
    const r=await fetch(`${base}/${lang}`,{headers:{'user-agent':ua}});
    assert.equal(r.status,200); const html=await r.text();
-   assert.match(html,/<meta name="robots" content="noindex, nofollow"/);
+   assert.match(html,expectPublic?/<meta name="robots" content="index, follow"/: /<meta name="robots" content="noindex, nofollow"/);
+   assert.match(html,/property="og:locale:alternate"/);
    assert.doesNotMatch(html.match(/<title>(.*?)<\/title>/s)?.[1]||'',/Preview|Vista previa|404/);
    assert.match(html,new RegExp(`https://elementafestival.com/assets/elementa-social-${lang}-v2.jpg`));
    assert.match(html,/property="og:image:secure_url"/);

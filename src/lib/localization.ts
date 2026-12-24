@@ -19,7 +19,7 @@ export function localeFromPath(pathname: string): SiteLocale | null {
 // remain framework routes; unknown deeper paths already use the root 404 UI.
 export function isRejectedLocalePage(pathname: string): boolean {
   const path=pathname.replace(/\/$/,'');
-  if(path==='/robots.txt'||path==='/sitemap.xml'||path==='/favicon.ico')return false;
+  if(path==='/robots.txt'||path==='/sitemap.xml'||path==='/favicon.ico'||path==='/llms.txt'||path==='/event.json')return false;
   return /^\/[^/]+(?:\/credits)?$/.test(path)&&localeFromPath(path)===null;
 }
 export function localeAlternates(origin: string) {
@@ -56,7 +56,9 @@ export function localizedMetadata({lang,title,description,origin,indexable,page=
     } : {}),
     openGraph: {
       title: displayTitle, description, type: 'website',
-      locale: lang === 'es' ? 'es_PA' : 'en_US', siteName: 'ELEMENTA',
+      locale: lang === 'es' ? 'es_PA' : 'en_US',
+      alternateLocale: lang === 'es' ? ['en_US'] : ['es_PA'],
+      siteName: 'ELEMENTA',
       ...(shareOrigin && image ? {url: `${shareOrigin}${resolvedSharePath}`, images: [image]} : {}),
     },
     twitter: {card: 'summary_large_image', title: displayTitle, description,

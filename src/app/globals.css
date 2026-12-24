@@ -653,6 +653,38 @@ main:focus-visible {
   line-height: 1.5;
 }
 
+/* Festival Info & FAQ Matrix */
+.m-faq-grid {
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 36px;
+}
+
+.m-faq-item {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.m-faq-item dt {
+  font-family: var(--font-syne), 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  margin: 0 0 8px;
+}
+
+.m-faq-item dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
 /* Footer */
 .m-footer {
   max-width: 1400px;
@@ -1055,6 +1087,7 @@ main:focus-visible {
   .m-head-gallery,
   .m-m-row,
   .m-tix-row,
+  .m-faq-grid,
   .m-f-grid {
     grid-template-columns: 1fr;
   }

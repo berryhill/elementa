@@ -54,6 +54,21 @@ export interface TicketTier {
   modalDescription: Record<Locale, string>;
 }
 
+export interface FaqItem {
+  id: string;
+  question: Record<Locale, string>;
+  answer: Record<Locale, string>;
+}
+
+export const festivalGeo = {
+  latitude: 7.432778,
+  longitude: -80.193056,
+  locality: 'Playa Venao',
+  district: 'Pedasí',
+  region: 'Los Santos',
+  country: 'PA',
+} as const;
+
 export const festival = {
   officialName: 'ELEMENTA',
   editionName: 'ORIGINS 2027',
@@ -301,6 +316,64 @@ export const ticketTiers: readonly TicketTier[] = [
   },
 ];
 
+export const faqItems: readonly FaqItem[] = [
+  {
+    id: 'dates-format',
+    question: {
+      es: '¿Cuándo y dónde es ELEMENTA ORIGINS 2027?',
+      en: 'When and where is ELEMENTA ORIGINS 2027?',
+    },
+    answer: {
+      es: 'Del 18 al 20 de febrero de 2027 en Playa Venao, Pedasí, Los Santos, Panamá (07°25′58″N 80°11′35″W). Tres noches a través de tres sedes y cuatro fiestas elementales: Agua, Tierra, Fuego y Aire.',
+      en: 'February 18–20, 2027 in Playa Venao, Pedasí, Los Santos, Panama (07°25′58″N 80°11′35″W). Three nights across three venues and four elemental parties: Agua, Tierra, Fuego, and Aire.',
+    },
+  },
+  {
+    id: 'passes-tickets',
+    question: {
+      es: '¿Cómo funcionan los pases y precios en MiEventos?',
+      en: 'How do 3-day passes and MiEventos pricing work?',
+    },
+    answer: {
+      es: 'ELEMENTA ORIGINS ofrece únicamente pases completos de 3 días con acceso a las 3 sedes y 4 fiestas elementales, vendidos oficialmente en MiEventos. Tier 1 (primeras 100 entradas) está disponible por $93.00 + $6.15 de cargo ($99.15 total); Tier 2 será $141.00 ($149.55 total) hasta el 31 de enero de 2027; Tier 3 será $188.00 ($198.90 total) desde el 1 de febrero de 2027.',
+      en: 'ELEMENTA ORIGINS offers full 3-day festival passes only covering all 3 venues and 4 elemental parties, sold officially via MiEventos. Tier 1 (first 100 passes) is live now at $93.00 + $6.15 fee ($99.15 total); Tier 2 is $141.00 ($149.55 total) through January 31, 2027; Tier 3 is $188.00 ($198.90 total) from February 1, 2027.',
+    },
+  },
+  {
+    id: 'venues-schedule',
+    question: {
+      es: '¿Cuáles son las sedes y cuándo se anuncian los horarios?',
+      en: 'What are the venues and when will set times be announced?',
+    },
+    answer: {
+      es: 'El festival se celebra en WAO Beach (Agua), WAO Jungle (Tierra) y Cuckoo’s Nest (Fuego en el escenario principal y Aire en el segundo nivel). Los horarios diarios y el orden por escenario se anunciarán próximamente.',
+      en: 'The festival takes place across WAO Beach (Agua), WAO Jungle (Tierra), and Cuckoo’s Nest (Fuego main stage and Aire second floor). Daily schedules and per-stage set times will be announced closer to the festival.',
+    },
+  },
+  {
+    id: 'getting-there',
+    question: {
+      es: '¿Cómo llegar a Playa Venao desde Ciudad de Panamá?',
+      en: 'How do I get to Playa Venao from Panama City?',
+    },
+    answer: {
+      es: 'Playa Venao está en la Península de Azuero, aproximadamente a 5 horas por carretera desde Ciudad de Panamá y el Aeropuerto Internacional de Tocumen (PTY) vía Chitré y Pedasí, o mediante vuelos regionales hacia el aeropuerto de Pedasí (a unos 35 minutos en auto).',
+      en: 'Playa Venao sits on the Azuero Peninsula, roughly a 5-hour drive from Panama City and Tocumen International Airport (PTY) via Chitré and Pedasí, or via regional flights into Pedasí Airport (about 35 minutes away by car).',
+    },
+  },
+  {
+    id: 'age-policy',
+    question: {
+      es: '¿Cuál es la edad mínima para asistir?',
+      en: 'What is the minimum age to attend?',
+    },
+    answer: {
+      es: 'ELEMENTA ORIGINS 2027 es un evento estrictamente para mayores de 18 años (18+) con documento de identidad válido en la entrada.',
+      en: 'ELEMENTA ORIGINS 2027 is strictly 18+ with valid government-issued photo ID required at entry.',
+    },
+  },
+];
+
 export const copy = {
   es: {
     essence: 'Un festival de música electrónica con raíces en Playa Venao, Panamá.',
@@ -356,6 +429,8 @@ export const copy = {
       'Sin ruido decorativo. Retratos de galería poniendo a Luis Radio, Topper y TripTease Live al frente del cartel — horarios y escenarios por artista próximamente.',
     scheduleKicker: '02 / SEDES Y CUATRO ELEMENTOS · HORARIOS PRÓXIMAMENTE',
     ticketsKicker: '03 / BOLETERÍA · SOLO PASES DE 3 DÍAS · USD',
+    faqKicker: '04 / INFORMACIÓN Y PREGUNTAS FRECUENTES',
+    navInfo: '04 Info',
     feeFormat: (fee: string, total: string) => `+$${fee} cargo · $${total} total`,
     ticketDialogEyebrow: 'ELEMENTA ORIGINS 2027 · MIEVENTOS',
     ticketDialogNote:
@@ -430,6 +505,8 @@ export const copy = {
       'Zero decorative clutter. Monochrome-to-color gallery portraits putting Luis Radio, Topper, and TripTease Live at the top of the bill — daily schedule & set times announced soon.',
     scheduleKicker: '02 / VENUES & FOUR ELEMENTS · SET TIMES TBA',
     ticketsKicker: '03 / BOX OFFICE · 3-DAY PASSES ONLY · USD',
+    faqKicker: '04 / FESTIVAL INFO & FAQ',
+    navInfo: '04 Info',
     feeFormat: (fee: string, total: string) => `+$${fee} fee · $${total} total`,
     ticketDialogEyebrow: 'ELEMENTA ORIGINS 2027 · MIEVENTOS',
     ticketDialogNote:

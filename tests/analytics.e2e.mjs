@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { chromium } from '@playwright/test';
 
 const baseURL = process.env.BASE_URL || 'http://127.0.0.1:3117';
+const expectPublic = (process.env.SITE_STAGE || 'public') !== 'preview';
 const browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
 try {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
@@ -28,7 +29,7 @@ try {
     assert.equal(response.status(), 200);
     await page.waitForFunction(() => window.__gaMockLoaded && window.dataLayer?.length >= 5);
     assert.equal(await page.locator('html').getAttribute('lang'), locale);
-    assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /noindex/);
+    assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), expectPublic ? /index, follow/ : /noindex/);
     assert.equal(await page.locator('script[src*="googletagmanager.com/gtag/js"]').count(), 1);
     const script = page.locator('script[src*="googletagmanager.com/gtag/js"]');
     assert.equal(await script.getAttribute('data-nscript'), 'afterInteractive');
@@ -57,6 +58,7 @@ try {
   for (const path of ['/es/credits', '/en/credits']) {
     await page.goto(`${baseURL}${path}?email=secret`);
     await page.waitForFunction(() => window.__gaMockLoaded);
+    assert.match(await page.locator('meta[name="robots"]').getAttribute('content'), /noindex/);
     const views = await page.evaluate(() => window.dataLayer.filter(args => args[0] === 'event').map(args => args[2]));
     assert.equal(views.length, 1);
     assert.equal(views[0].page_path, path);
@@ -68,5 +70,5 @@ try {
   assert.equal(scripts.length, scriptCount);
   assert(scripts.every(url => url === 'https://www.googletagmanager.com/gtag/js?id=G-D6NRX54EQP'));
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ result: 'PASS', mockedScriptLoads: scripts.length, blockedExternalRequests: blocked.length, pageErrors: errors, checks: 'both locales, credits, SPA navigation/revisits, query deduplication, PII exclusion, async afterInteractive, noindex, 404' }));
+  console.log(JSON.stringify({ result: 'PASS', mockedScriptLoads: scripts.length, blockedExternalRequests: blocked.length, pageErrors: errors, checks: 'both locales, credits noindex, SPA navigation/revisits, query deduplication, PII exclusion, async afterInteractive, 404' }));
 } finally { await browser.close(); }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
   copy,
+  faqItems,
   festival,
   headliners,
   isLocale,
@@ -10,6 +11,7 @@ import {
 } from '@/content/festival';
 import { getSiteConfig, serializeJsonLd } from '@/lib/site';
 import { localizedMetadata, supportedLocales } from '@/lib/localization';
+import { buildLandingJsonLd } from '@/lib/structured-data';
 import ElementMark from '@/components/ElementMark';
 import HeroReel from '@/components/HeroReel';
 import TicketBoxOffice from '@/components/TicketBoxOffice';
@@ -36,7 +38,7 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
 
   return (
     <div className="monolith-page">
-      <link rel="preload" href="/assets/venao-hilltop-sunset.webp" as="image" />
+      <link rel="alternate" type="text/markdown" href="/llms.txt" title="ELEMENTA ORIGINS 2027 — Event Guide" />
       <div className="m-el-hairline" aria-hidden="true">
         <span className="ag" />
         <span className="ti" />
@@ -54,6 +56,7 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
             <a href="#lineup">{t.navLineup}</a>
             <a href="#schedule">{t.navSchedule}</a>
             <a href="#tickets">{t.navPasses}</a>
+            <a href="#info">{t.navInfo}</a>
           </nav>
           <nav className="languages" aria-label={t.language}>
             <a id="es" href="/es" lang="es" hrefLang="es" aria-current={lang==='es'?'page':undefined}>ES</a>
@@ -70,9 +73,9 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
           <div className="m-hero-inner">
             <p className="m-kicker" id="festival-dates">{t.heroKicker}</p>
             <h1 id="hero-heading" className="m-h1">
-              {t.heroLines[0]}
+              {t.heroLines[0]}{' '}
               <br />
-              {t.heroLines[1]}
+              {t.heroLines[1]}{' '}
               <br />
               {t.heroLines[2]}
             </h1>
@@ -156,6 +159,18 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
             <Signup lang={lang} />
           </div>
         </section>
+
+        <section className="m-sec m-sec-compact" id="info" aria-labelledby="info-heading">
+          <h2 id="info-heading" className="m-kicker m-kicker-h2">{t.faqKicker}</h2>
+          <dl className="m-faq-grid">
+            {faqItems.map(item => (
+              <div key={item.id} className="m-faq-item">
+                <dt>{item.question[lang]}</dt>
+                <dd>{item.answer[lang]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </main>
 
       <footer className="m-footer">
@@ -181,6 +196,7 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
               <li><a href="#lineup">{t.navLineup}</a></li>
               <li><a href="#schedule">{t.navSchedule}</a></li>
               <li><a href="#tickets">{t.navPasses}</a></li>
+              <li><a href="#info">{t.navInfo}</a></li>
               <li><a href={`/${otherLang}`}>{t.footerLocaleSwitch}</a></li>
             </ul>
           </div>
@@ -206,7 +222,7 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
         </div>
       </footer>
 
-      {indexable && origin && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd({'@context':'https://schema.org','@type':'WebSite','@id':`${origin}/#website`,name:festival.officialName,url:origin,inLanguage:supportedLocales})}}/>}
+      {indexable && origin && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:serializeJsonLd(buildLandingJsonLd(lang, origin))}}/>}
     </div>
   );
 }

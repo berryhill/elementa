@@ -33,7 +33,7 @@ assert pod['securityContext']['runAsUser'] == 1000
 assert container['securityContext']['readOnlyRootFilesystem']
 assert container['securityContext']['capabilities']['drop'] == ['ALL']
 env = {item['name']: item['value'] for item in container['env']}
-assert env['SITE_STAGE'] == 'preview'
+assert env['SITE_STAGE'] == 'public'
 assert env['MONGODB_AUTH_SOURCE'] == 'admin'
 for source in ['elementa', '']:
     docs = render('image.tag=test', 'mongodbAuthSource='+source)
@@ -41,7 +41,11 @@ for source in ['elementa', '']:
     auth = {e['name']:e['value'] for e in c['env']}
     assert auth.get('MONGODB_AUTH_SOURCE') == (source or None)
 assert env['SITE_ORIGIN'] == 'https://elementafestival.com'
-assert env['FESTIVAL_FACTS_APPROVED'] == env['ANNOUNCEMENT_INSTANT_APPROVED'] == 'false'
+assert env['FESTIVAL_FACTS_APPROVED'] == env['ANNOUNCEMENT_INSTANT_APPROVED'] == 'true'
+preview = render('image.tag=test', 'site.stage=preview', 'site.festivalFactsApproved=false', 'site.announcementInstantApproved=false')
+preview_env = {item['name']: item['value'] for item in next(d for d in preview if d['kind']=='Deployment')['spec']['template']['spec']['containers'][0]['env']}
+assert preview_env['SITE_STAGE'] == 'preview'
+assert preview_env['FESTIVAL_FACTS_APPROVED'] == preview_env['ANNOUNCEMENT_INSTANT_APPROVED'] == 'false'
 assert container['startupProbe']['httpGet'] == {'path': '/es', 'port': 'http'}
 assert container['readinessProbe']['httpGet'] == {'path': '/es', 'port': 'http'}
 assert container['image'] == 'ghcr.io/berryhill/elementa:test'
@@ -66,8 +70,11 @@ assert c['ports'][0]['containerPort'] == 4000
 assert d['metadata']['name'] != deployment['metadata']['name']
 no_tls=render('image.tag=test','ingress.tls.enabled=false')
 assert 'tls' not in next(x for x in no_tls if x['kind']=='Ingress')['spec']
-for settings in [[], ['image.digest=bad'], ['image.tag=test','site.stage=public-teaser'],
+for settings in [[], ['image.digest=bad'],
+                 ['image.tag=test','site.stage=public','site.festivalFactsApproved=false'],
+                 ['image.tag=test','site.stage=public-teaser','site.announcementInstantApproved=false'],
+                 ['image.tag=test','site.stage=invalid'],
                  ['image.tag=test','replicaCount=0'], ['image.tag=test','containerPort=80'],
                  ['image.tag=test','site.origin=http://elementafestival.com']]:
     render(*settings, success=False)
-print('PASS: chart wiring, domain/TLS, security, probes, digest, overrides, isolation and six fail-closed cases')
+print('PASS: chart wiring, domain/TLS, security, probes, digest, overrides, isolation and eight fail-closed cases')

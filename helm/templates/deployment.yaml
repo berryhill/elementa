@@ -1,5 +1,5 @@
-{{- if ne .Values.site.stage "preview" }}
-{{- fail "This release supports site.stage=preview only; public launch integration gates remain unresolved" }}
+{{- if and (ne .Values.site.stage "preview") (or (not .Values.site.festivalFactsApproved) (not .Values.site.announcementInstantApproved)) }}
+{{- fail "Non-preview stages require site.festivalFactsApproved=true and site.announcementInstantApproved=true" }}
 {{- end }}
 apiVersion: apps/v1
 kind: Deployment
