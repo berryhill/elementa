@@ -1,5 +1,6 @@
 export type Locale = 'es' | 'en';
 export type ElementKey = 'agua' | 'tierra' | 'fuego' | 'aire';
+export type TicketTierStatus = 'available' | 'upcoming';
 
 export function isLocale(value: string): value is Locale {
   return value === 'es' || value === 'en';
@@ -40,6 +41,7 @@ export interface ScheduleRow {
 
 export interface TicketTier {
   id: string;
+  status: TicketTierStatus;
   accent: ElementKey;
   eyebrow: Record<Locale, string>;
   name: Record<Locale, string>;
@@ -63,8 +65,8 @@ export const festival = {
   ticketProvider: 'MiEventos',
   venue: 'Playa Venao, Panama',
   organizer: 'ELEMENTA',
-  ticketUrl: null as string | null,
-  ticketStatus: 'unreleased',
+  ticketUrl: 'https://www.mieventos.com/event-detail/elementaorigins2027',
+  ticketStatus: 'on-sale',
 } as const;
 
 export const heroSlides: readonly HeroSlide[] = [
@@ -221,6 +223,7 @@ export const scheduleRows: readonly ScheduleRow[] = [
 export const ticketTiers: readonly TicketTier[] = [
   {
     id: 'tier-1',
+    status: 'available',
     accent: 'agua',
     eyebrow: { es: 'TIER 1 · PRIMERAS 100 ENTRADAS', en: 'TIER 1 · FIRST 100 TICKETS' },
     name: { es: 'Tier 1 — Pase 3 Días', en: 'Tier 1 — 3-Day Pass' },
@@ -246,6 +249,7 @@ export const ticketTiers: readonly TicketTier[] = [
   },
   {
     id: 'tier-2',
+    status: 'upcoming',
     accent: 'tierra',
     eyebrow: { es: 'TIER 2 · HASTA 31/01/2027', en: 'TIER 2 · UNTIL 31/01/2027' },
     name: { es: 'Tier 2 — Pase 3 Días', en: 'Tier 2 — 3-Day Pass' },
@@ -271,6 +275,7 @@ export const ticketTiers: readonly TicketTier[] = [
   },
   {
     id: 'tier-3',
+    status: 'upcoming',
     accent: 'fuego',
     eyebrow: { es: 'TIER 3 · DESDE 01/02/2027', en: 'TIER 3 · FROM 01/02/2027' },
     name: { es: 'Tier 3 — Pase 3 Días', en: 'Tier 3 — 3-Day Pass' },
@@ -318,7 +323,7 @@ export const copy = {
     resumeLabel: 'Reanudar movimiento y contador',
     cta: 'Quiero recibir novedades',
     signupTitle: 'Sigue cerca de ELEMENTA.',
-    intro: 'Recibe el enlace de entradas en MiEventos, novedades del festival y promociones en tu correo.',
+    intro: 'Recibe novedades del festival, horarios, anuncios del lineup y promociones en tu correo.',
     email: 'Correo electrónico',
     consent: 'Me interesa recibir novedades de ELEMENTA sobre el lineup, las entradas, el festival y las promociones.',
     privacy:
@@ -336,6 +341,7 @@ export const copy = {
     navPasses: '03 Pases',
     buyTickets: 'Entradas',
     buyTicketsArrow: 'Entradas ↗',
+    tierUpcoming: 'Próximamente',
     heroKicker: 'ORIGINS 2027 · 18–20 FEB · PLAYA VENAO, PANAMÁ · PASES 3 DÍAS DESDE $93',
     heroLines: ['SONIDO.', 'SELVA.', 'PACÍFICO.'] as readonly [string, string, string],
     metaLineupLabel: 'LINEUP',
@@ -353,11 +359,11 @@ export const copy = {
     feeFormat: (fee: string, total: string) => `+$${fee} cargo · $${total} total`,
     ticketDialogEyebrow: 'ELEMENTA ORIGINS 2027 · MIEVENTOS',
     ticketDialogNote:
-      'Precios base: $93 / $141 / $188 (+ $1.50 + 5% cargo MiEventos → $99.15 / $149.55 / $198.90 total). La compra final se realiza directamente en MiEventos al abrir la taquilla.',
+      'Precios base: $93 / $141 / $188 (+ $1.50 + 5% cargo MiEventos → $99.15 / $149.55 / $198.90 total). La compra final se realiza directamente en MiEventos.',
     ticketDialogExternalCta: 'Continuar a MiEventos ↗',
     ticketDialogNotifyCta: 'Avisarme al abrir MiEventos',
-    updatesTitle: 'ALERTAS DE TAQUILLA Y LINEUP',
-    updatesBody: 'Recibe el enlace directo de MiEventos y novedades oficiales antes del lanzamiento.',
+    updatesTitle: 'NOVEDADES DEL FESTIVAL',
+    updatesBody: 'Recibe horarios oficiales, anuncios del lineup y promociones de ELEMENTA.',
     footerSummaryLine1: '07°25′58″N 80°11′35″W · PLAYA VENAO, PANAMÁ',
     footerSummaryLine2: '18—20 FEB 2027 · AGUA · TIERRA · FUEGO · AIRE.',
     footerIndexTitle: '01 / Índice',
@@ -391,7 +397,7 @@ export const copy = {
     resumeLabel: 'Resume motion and countdown',
     cta: 'Keep me updated',
     signupTitle: 'Stay close to ELEMENTA.',
-    intro: 'Get the direct MiEventos ticket link, festival news and promotions in your inbox.',
+    intro: 'Get festival updates, set times, lineup announcements and promotions in your inbox.',
     email: 'Email address',
     consent: 'I am interested in ELEMENTA lineup and ticket updates, festival news and promotions.',
     privacy:
@@ -409,6 +415,7 @@ export const copy = {
     navPasses: '03 Passes',
     buyTickets: 'Buy Tickets',
     buyTicketsArrow: 'Buy Tickets ↗',
+    tierUpcoming: 'Coming Soon',
     heroKicker: 'ORIGINS 2027 · FEB 18–20 · PLAYA VENAO, PANAMA · FULL PASSES FROM $93',
     heroLines: ['SOUND.', 'JUNGLE.', 'PACIFIC.'] as readonly [string, string, string],
     metaLineupLabel: 'LINEUP',
@@ -426,11 +433,11 @@ export const copy = {
     feeFormat: (fee: string, total: string) => `+$${fee} fee · $${total} total`,
     ticketDialogEyebrow: 'ELEMENTA ORIGINS 2027 · MIEVENTOS',
     ticketDialogNote:
-      'Base prices: $93 / $141 / $188 (+ $1.50 + 5% MiEventos service fee → $99.15 / $149.55 / $198.90 total). Checkout links directly to MiEventos once live sales open.',
+      'Base prices: $93 / $141 / $188 (+ $1.50 + 5% MiEventos service fee → $99.15 / $149.55 / $198.90 total). Checkout is completed directly on MiEventos.',
     ticketDialogExternalCta: 'Continue to MiEventos ↗',
     ticketDialogNotifyCta: 'Notify me when MiEventos opens',
-    updatesTitle: 'TICKET DROP & FESTIVAL UPDATES',
-    updatesBody: 'Get the direct MiEventos ticket link and official announcements before release.',
+    updatesTitle: 'FESTIVAL & SCHEDULE UPDATES',
+    updatesBody: 'Get official set times, lineup announcements and ELEMENTA promotions.',
     footerSummaryLine1: '07°25′58″N 80°11′35″W · PLAYA VENAO, PANAMA',
     footerSummaryLine2: '18—20 FEB 2027 · AGUA · TIERRA · FUEGO · AIRE.',
     footerIndexTitle: '01 / Index',

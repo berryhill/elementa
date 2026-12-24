@@ -37,7 +37,7 @@ export default function TicketBoxOffice({
     <>
       <div className="m-boxoffice">
         {ticketTiers.map(tier => (
-          <div key={tier.id} className="m-tix-row">
+          <div key={tier.id} className="m-tix-row" data-tier={tier.id} data-status={tier.status}>
             <div>
               <small className={`m-tier-eyebrow ${tier.accent}`}>{tier.eyebrow[lang]}</small>
               <h3>{tier.name[lang]}</h3>
@@ -47,15 +47,36 @@ export default function TicketBoxOffice({
               ${tier.baseUsd}
               <span className="fee-sub">{t.feeFormat(tier.feeUsd, tier.totalUsd)}</span>
             </div>
-            <button
-              type="button"
-              className="m-cta"
-              aria-haspopup="dialog"
-              aria-controls="ticket-dialog"
-              onClick={e => openTier(tier, e.currentTarget)}
-            >
-              {t.buyTickets}
-            </button>
+            {tier.status === 'available' ? (
+              checkoutUrl ? (
+                <a
+                  className="m-cta"
+                  href={checkoutUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.buyTicketsArrow}
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="m-cta"
+                  aria-haspopup="dialog"
+                  aria-controls="ticket-dialog"
+                  onClick={e => openTier(tier, e.currentTarget)}
+                >
+                  {t.buyTickets}
+                </button>
+              )
+            ) : (
+              <button
+                type="button"
+                className="m-cta is-disabled"
+                disabled
+              >
+                {t.tierUpcoming}
+              </button>
+            )}
           </div>
         ))}
       </div>

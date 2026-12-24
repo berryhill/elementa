@@ -219,6 +219,20 @@ main:focus-visible {
   color: #060606;
 }
 
+.m-cta:disabled,
+.m-cta.is-disabled {
+  background: rgba(229, 225, 214, 0.08);
+  color: #8c877f;
+  border: 1px solid rgba(229, 225, 214, 0.16);
+  cursor: not-allowed;
+}
+
+.m-cta:disabled:hover,
+.m-cta.is-disabled:hover {
+  background: rgba(229, 225, 214, 0.08);
+  color: #8c877f;
+}
+
 .m-cta.sm {
   min-height: 38px;
   padding: 8px 16px;
@@ -603,6 +617,10 @@ main:focus-visible {
   color: var(--subtle);
   margin-top: 6px;
   white-space: nowrap;
+}
+
+.m-tix-row .m-cta {
+  min-width: 168px;
 }
 
 /* Mailing List Band inside Box Office */
