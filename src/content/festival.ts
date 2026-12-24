@@ -71,28 +71,28 @@ export const festival = {
 
 export const heroSlides: readonly HeroSlide[] = [
   {
-    src: '/assets/party-jungle.webp',
+    src: '/assets/venao-hilltop-sunset.webp',
     element: 'fuego',
     accent: '#ff3619',
-    label: { es: 'Foto 01: WAO Jungle', en: 'Slide 01: WAO Jungle' },
+    label: { es: 'Foto 01: Atardecer en Cuckoo’s Nest', en: 'Slide 01: Cuckoo’s Nest Sunset' },
+  },
+  {
+    src: '/assets/party-jungle.webp',
+    element: 'tierra',
+    accent: '#7F9F3D',
+    label: { es: 'Foto 02: WAO Jungle', en: 'Slide 02: WAO Jungle' },
   },
   {
     src: '/assets/tiki-twilight.webp',
     element: 'agua',
     accent: '#4CC9C6',
-    label: { es: 'Foto 02: WAO Beach al atardecer', en: 'Slide 02: WAO Beach Twilight' },
+    label: { es: 'Foto 03: WAO Beach al atardecer', en: 'Slide 03: WAO Beach Twilight' },
   },
   {
     src: '/assets/party-sunset.webp',
-    element: 'tierra',
-    accent: '#7F9F3D',
-    label: { es: 'Foto 03: Atardecer en WAO Beach', en: 'Slide 03: WAO Beach Sunset' },
-  },
-  {
-    src: '/assets/party-sunrise.webp',
     element: 'fuego',
     accent: '#ff3619',
-    label: { es: 'Foto 04: Amanecer en Cuckoo’s Nest', en: 'Slide 04: Cuckoo’s Nest Sunrise' },
+    label: { es: 'Foto 04: Atardecer en WAO Beach', en: 'Slide 04: WAO Beach Sunset' },
   },
   {
     src: '/assets/playa-venao.webp',
@@ -205,7 +205,7 @@ export const scheduleRows: readonly ScheduleRow[] = [
     venue: 'Cuckoo’s Nest',
     setting: { es: 'Escenario principal', en: 'Main Stage' },
     keywords: { es: 'Energía · Intensidad · Celebración', en: 'Energy · Intensity · Celebration' },
-    image: '/assets/party-sunrise.webp',
+    image: '/assets/venao-hilltop-sunset.webp',
     imageAlt: { es: 'Cuckoo’s Nest escenario Fuego', en: 'Cuckoo’s Nest Fuego stage' },
   },
   {

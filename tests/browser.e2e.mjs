@@ -178,7 +178,7 @@ try {
       'playa-venao.webp',
       'party-jungle.webp',
       'party-sunset.webp',
-      'party-sunrise.webp',
+      'venao-hilltop-sunset.webp',
       'tiki-twilight.webp',
       'elementa-emblem.png',
       'elementa-wordmark.png',
