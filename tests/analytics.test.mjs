@@ -15,7 +15,12 @@ test('analytics only exposes allowlisted page context, never query/fragment/refe
     assert.equal(page.page_referrer, '');
     assert.doesNotMatch(JSON.stringify(page), /private|email|token|[?#]/);
   }
-  for (const path of ['/en/private@example.org', '/api/signup', '/fr', '/404', '/']) assert.equal(analyticsPage(path, 'https://example.org'), null);
+  const rootPage = analyticsPage('/?email=private@example.org#token', 'https://example.org');
+  assert.equal(rootPage.page_path, '/es');
+  assert.equal(rootPage.page_location, 'https://example.org/es');
+  assert.equal(rootPage.content_language, 'es');
+  assert.equal(rootPage.page_referrer, '');
+  for (const path of ['/en/private@example.org', '/api/signup', '/fr', '/404']) assert.equal(analyticsPage(path, 'https://example.org'), null);
 });
 
 test('config disables automatic initial pageviews and advertising signals before manual view', () => {

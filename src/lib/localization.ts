@@ -27,17 +27,20 @@ export function localeAlternates(origin: string) {
 }
 // Only the landing pages are candidates for indexing. An origin configured in
 // preview must not advertise noindex translations as public search alternates.
-export function localizedMetadata({lang,title,description,origin,indexable,page='landing'}: {
+export function localizedMetadata({lang,title,description,origin,indexable,page='landing',sharePath}: {
   lang: SiteLocale; title: string; description: string; origin?: string;
-  indexable: boolean; page?: 'landing' | 'credits';
+  indexable: boolean; page?: 'landing' | 'credits'; sharePath?: string;
 }): Metadata {
   const publicLanding = indexable && page === 'landing';
   if (publicLanding && !origin) throw new Error('Indexable metadata requires an approved origin');
   const publicOrigin = publicLanding ? origin : undefined;
   // Sharing approved artwork is independent of permission to index the site.
   const shareOrigin = page === 'landing' ? origin : undefined;
-  const image = shareOrigin ? {
-    url: `${shareOrigin}/assets/elementa-social-${lang}-v1.jpg`,
+  const resolvedSharePath = sharePath ?? `/${lang}`;
+  const imageUrl = shareOrigin ? `${shareOrigin}/assets/elementa-social-${lang}-v2.jpg` : undefined;
+  const image = imageUrl ? {
+    url: imageUrl,
+    secureUrl: imageUrl,
     width: 1200, height: 630, type: 'image/jpeg',
     alt: lang === 'es'
       ? 'ELEMENTA ORIGINS 2027 · 18–20 de febrero de 2027 · Playa Venao, Panamá'
@@ -54,7 +57,7 @@ export function localizedMetadata({lang,title,description,origin,indexable,page=
     openGraph: {
       title: displayTitle, description, type: 'website',
       locale: lang === 'es' ? 'es_PA' : 'en_US', siteName: 'ELEMENTA',
-      ...(shareOrigin && image ? {url: `${shareOrigin}/${lang}`, images: [image]} : {}),
+      ...(shareOrigin && image ? {url: `${shareOrigin}${resolvedSharePath}`, images: [image]} : {}),
     },
     twitter: {card: 'summary_large_image', title: displayTitle, description,
       ...(image ? {images: [{url: image.url, alt: image.alt}]} : {}),
@@ -64,9 +67,10 @@ export function localizedMetadata({lang,title,description,origin,indexable,page=
 // Content language is NOT the visitor's browser-language preference.
 // Pure measurement context only: this function never loads GA or sends data.
 export function analyticsPageContext(pathname: string) {
- const content_language=localeFromPath(pathname);
+ const path=pathname.split(/[?#]/,1)[0].replace(/\/$/,'')||'/';
+ if(path==='/')return {content_language:defaultLocale,page_type:'landing' as const};
+ const content_language=localeFromPath(path);
  if(!content_language)return null;
- const path=pathname.split(/[?#]/,1)[0].replace(/\/$/,'');
  const page_type=path===`/${content_language}`?'landing':path===`/${content_language}/credits`?'credits':null;
  return page_type?{content_language,page_type}:null;
 }

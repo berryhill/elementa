@@ -314,7 +314,7 @@ export const copy = {
     pending: 'Próximamente, todos los detalles.',
     releaseHeading: 'Lineup y entradas',
     description:
-      'ELEMENTA ORIGINS 2027 en Playa Venao, Panamá. 18–20 de febrero de 2027. 3 sedes, 4 elementos: Luis Radio, Topper, TripTease Live y favoritos de Panamá.',
+      '18–20 feb 2027 · 3 sedes, 4 elementos en Playa Venao. Luis Radio, Topper, TripTease Live y favoritos de Panamá. Entradas Tier 1 disponibles.',
     language: 'Idioma',
     credit: 'Fotografía',
     pause: 'Pausar movimiento',
@@ -388,7 +388,7 @@ export const copy = {
     pending: 'Full details coming soon.',
     releaseHeading: 'Lineup & tickets',
     description:
-      'ELEMENTA ORIGINS 2027 in Playa Venao, Panama. February 18–20, 2027. 3 venues, 4 elements: Luis Radio, Topper, TripTease Live and Panama favorites.',
+      'Feb 18–20, 2027 · 3 venues, 4 elements in Playa Venao. Luis Radio, Topper, TripTease Live & Panama favorites. Tier 1 passes on sale now.',
     language: 'Language',
     credit: 'Photography',
     pause: 'Pause motion',

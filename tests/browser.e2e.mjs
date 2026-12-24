@@ -165,9 +165,15 @@ try {
   });
 
   await check('HTTP root, metadata endpoints, design assets and preview isolation', async () => {
-    const root = await fetch(base, { redirect: 'manual' });
-    assert.equal(root.status, 307);
-    assert.equal(root.headers.get('location'), '/es');
+    const root = await fetch(base, { redirect: 'manual', headers: { 'user-agent': 'WhatsApp/2.24.7.81 A' } });
+    assert.equal(root.status, 200);
+    const rootHtml = await root.text();
+    assert.match(rootHtml, /<html lang="es"/);
+    assert.match(rootHtml, /<title>ELEMENTA ORIGINS 2027/);
+    assert.doesNotMatch(rootHtml, /404 — Página no encontrada/);
+    assert.match(rootHtml, /property="og:image" content="https:\/\/elementafestival\.com\/assets\/elementa-social-es-v2\.jpg"/);
+    assert.match(rootHtml, /property="og:image:secure_url" content="https:\/\/elementafestival\.com\/assets\/elementa-social-es-v2\.jpg"/);
+    assert.match(rootHtml, /property="og:url" content="https:\/\/elementafestival\.com"/);
     for (const asset of [
       'playa-venao.webp',
       'party-jungle.webp',

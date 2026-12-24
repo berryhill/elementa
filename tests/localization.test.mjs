@@ -9,7 +9,7 @@ import {stripTypeScriptTypes} from 'node:module';
 test('stable Spanish fallback and independent locales',()=>{assert.equal(defaultLocale,'es');assert.equal(localeFromPath('/es'),'es');assert.equal(localeFromPath('/en/credits'),'en');assert.equal(localeFromPath('/fr'),null);assert.equal(localeFromPath('/english'),null);});
 test('locale parsing does not confuse query parameters for path',()=>{assert.equal(localeFromPath('/en?language=es'),'en');assert.equal(localeFromPath('/es#en'),'es');});
 test('alternate URLs are reciprocal with deliberate Spanish fallback',()=>assert.deepEqual(localeAlternates('https://example.org'),{es:'https://example.org/es',en:'https://example.org/en','x-default':'https://example.org/es'}));
-test('GA content language comes from visited URL, not browser settings',()=>{assert.deepEqual(analyticsPageContext('/es'),{content_language:'es',page_type:'landing'});assert.deepEqual(analyticsPageContext('/en'),{content_language:'en',page_type:'landing'});});
+test('GA content language comes from visited URL, not browser settings',()=>{assert.deepEqual(analyticsPageContext('/'),{content_language:'es',page_type:'landing'});assert.deepEqual(analyticsPageContext('/es'),{content_language:'es',page_type:'landing'});assert.deepEqual(analyticsPageContext('/en'),{content_language:'en',page_type:'landing'});});
 test('measurement context excludes query strings, fragments, PII and unknown pages',()=>{assert.deepEqual(analyticsPageContext('/es/credits?email=private@example.org#token'),{content_language:'es',page_type:'credits'});assert.equal(analyticsPageContext('/en/private'),null);assert.equal(analyticsPageContext('/fr'),null);});
 
 test('URL locale overwrites spoofed headers without changing the input',()=>{
@@ -36,7 +36,8 @@ test('both preview locales omit all public discovery URLs even with an origin',(
     assert.equal(metadata.metadataBase,undefined);
     assert.equal(metadata.alternates,undefined);
     assert.equal(metadata.openGraph.url,origin ? `${origin}/${lang}` : undefined);
-    assert.equal(metadata.openGraph.images?.[0].url,origin ? `${origin}/assets/elementa-social-${lang}-v1.jpg` : undefined);
+    assert.equal(metadata.openGraph.images?.[0].url,origin ? `${origin}/assets/elementa-social-${lang}-v2.jpg` : undefined);
+    assert.equal(metadata.openGraph.images?.[0].secureUrl,origin ? `${origin}/assets/elementa-social-${lang}-v2.jpg` : undefined);
     assert.equal(metadata.twitter.images?.[0].url,metadata.openGraph.images?.[0].url);
     assert.equal(metadata.twitter.card,'summary_large_image');
     assert.equal(metadata.openGraph.title,metadata.title);
@@ -51,13 +52,18 @@ test('future public metadata helper has self canonicals and reciprocal alternate
     assert.equal(metadata.alternates.canonical,`/${lang}`);
     assert.deepEqual(metadata.alternates.languages,localeAlternates('https://example.org'));
     assert.equal(metadata.openGraph.url,`https://example.org/${lang}`);
-    assert.equal(metadata.openGraph.images[0].url,`https://example.org/assets/elementa-social-${lang}-v1.jpg`);
+    assert.equal(metadata.openGraph.images[0].url,`https://example.org/assets/elementa-social-${lang}-v2.jpg`);
+    assert.equal(metadata.openGraph.images[0].secureUrl,`https://example.org/assets/elementa-social-${lang}-v2.jpg`);
     assert.equal(metadata.openGraph.images[0].width,1200);
     assert.equal(metadata.openGraph.images[0].height,630);
     assert.equal(metadata.openGraph.images[0].type,'image/jpeg');
     assert.equal(metadata.twitter.images[0].url,metadata.openGraph.images[0].url);
     assert.doesNotMatch(metadata.title,/Preview|Vista previa/);
   }
+  const rootMeta=localizedMetadata({lang:'es',title:`${festival.officialName} ${festival.editionName} | ${copy.es.location}`,description:copy.es.description,origin:'https://example.org',indexable:false,sharePath:''});
+  assert.equal(rootMeta.openGraph.url,'https://example.org');
+  assert.equal(rootMeta.openGraph.images[0].url,'https://example.org/assets/elementa-social-es-v2.jpg');
+  assert.equal(rootMeta.openGraph.images[0].secureUrl,'https://example.org/assets/elementa-social-es-v2.jpg');
   assert.throws(()=>landingMetadata('es',{indexable:true}),/approved origin/);
 });
 test('credits never advertise landing-page canonicals or indexable translations',()=>{
@@ -146,7 +152,9 @@ test('route source preserves server rendering, locale allowlists and real naviga
   assert.match(layout,/await headers\(\)/);
   assert.match(layout,/<html lang=\{lang\} suppressHydrationWarning>/);
   assert.match(layout,/getSiteConfig\(\)/);
-  assert.match(root,/redirect\('\/es'\)/);
+  assert.match(root,/export async function generateMetadata/);
+  assert.match(root,/localizedMetadata\(/);
+  assert.match(root,/<Landing params=/);
   assert.match(proxy,/localeRequestHeaders\(request.nextUrl.pathname,request.headers\)/);
   assert.match(proxy,/NextResponse.next\(\{request:\{headers:requestHeaders\}\}\)/);
   for(const path of ['../middleware.ts','../src/middleware.ts','../middleware.js','../src/middleware.js']) assert.equal(existsSync(new URL(path,import.meta.url)),false,'Proxy must not coexist with redundant middleware');

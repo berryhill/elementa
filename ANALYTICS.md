@@ -5,7 +5,7 @@ The site loads the owner-requested Google tag `G-D6NRX54EQP` once from the root 
 ## Collection contract
 
 - The application sends one explicit `page_view` per recognized pathname visit. `send_page_view: false` disables the config command's automatic initial view. Rerenders, query-only changes and fragment changes do not add views; returning to a page after another pathname does.
-- Only `/es`, `/en`, and their `/credits` pages initialize collection. Locale and page type reuse `analyticsPageContext`; arbitrary paths are not sent.
+- Only `/`, `/es`, `/en`, and their `/credits` pages initialize collection (`/` normalizes to the allowlisted `/es` landing identity). Locale and page type reuse `analyticsPageContext`; arbitrary paths are not sent.
 - Page locations are reconstructed from the current origin and allowlisted page identity, never the raw URL. Queries and fragments are discarded. Referrer is deliberately blank and titles are fixed allowlisted strings. This sacrifices campaign/referral attribution for data minimization.
 - No email, consent checkbox, form payload, subscriber identifier or signup event is passed to analytics. Signup database behavior is unchanged. Google Signals and ad-personalization signals are disabled in config.
 - The tag does not change preview `noindex`, release gates, metadata, hosting or deployment. An authorized tag installation is not authorization for an indexable launch.

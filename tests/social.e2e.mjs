@@ -13,10 +13,11 @@ try {
    const r=await fetch(`${base}/${lang}`,{headers:{'user-agent':ua}});
    assert.equal(r.status,200); const html=await r.text();
    assert.match(html,/<meta name="robots" content="noindex, nofollow"/);
-   assert.doesNotMatch(html.match(/<title>(.*?)<\/title>/s)?.[1]||'',/Preview|Vista previa/);
-   assert.match(html,new RegExp(`https://elementafestival.com/assets/elementa-social-${lang}-v1.jpg`));
+   assert.doesNotMatch(html.match(/<title>(.*?)<\/title>/s)?.[1]||'',/Preview|Vista previa|404/);
+   assert.match(html,new RegExp(`https://elementafestival.com/assets/elementa-social-${lang}-v2.jpg`));
+   assert.match(html,/property="og:image:secure_url"/);
    assert.match(html,/content="summary_large_image"/);
-   const image=await fetch(`${base}/assets/elementa-social-${lang}-v1.jpg`,{headers:{'user-agent':ua}});
+   const image=await fetch(`${base}/assets/elementa-social-${lang}-v2.jpg`,{headers:{'user-agent':ua}});
    assert.equal(image.status,200); assert.match(image.headers.get('content-type'),/image\/jpeg/);
    const bytes=Buffer.from(await image.arrayBuffer()); const m=await sharp(bytes).metadata();
    assert.equal(m.width,1200); assert.equal(m.height,630);
@@ -25,9 +26,14 @@ try {
   await page.goto(`${base}/${lang}`); await page.waitForSelector('#logo');
   assert.equal(await page.locator('html').getAttribute('lang'),lang);
   assert.doesNotMatch(await page.title(),/Preview|Vista previa/);
-  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),`https://elementafestival.com/assets/elementa-social-${lang}-v1.jpg`);
+  assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),`https://elementafestival.com/assets/elementa-social-${lang}-v2.jpg`);
   await page.screenshot({path:`/tmp/elementa-social-${lang}.png`});
  }
- await page.goto(base); assert.equal(new URL(page.url()).pathname,'/es');
- console.log('browser, root Spanish redirect and crawler checks passed',base);
+ const rootRes=await fetch(base,{redirect:'manual',headers:{'user-agent':'WhatsApp/2.24.7.81 A'}});
+ assert.equal(rootRes.status,200);
+ const rootHtml=await rootRes.text();
+ assert.match(rootHtml,/https:\/\/elementafestival\.com\/assets\/elementa-social-es-v2\.jpg/);
+ assert.doesNotMatch(rootHtml,/404 — Página no encontrada/);
+ await page.goto(base); assert.equal(new URL(page.url()).pathname,'/');
+ console.log('browser, direct root OG preview and crawler checks passed',base);
 } finally {await browser.close();}
