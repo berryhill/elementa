@@ -19,6 +19,10 @@ test('Monolith 03D festival content enforces 3-day MiEventos passes and avoids f
   assert.equal(festival.festivalStartDate, '2027-02-18');
   assert.equal(festival.festivalEndDate, '2027-02-20');
   assert.equal(festival.ticketProvider, 'MiEventos');
+  assert.equal(festival.ticketUrl, 'https://www.mieventos.com/event-detail/elementaorigins2027');
+  assert.equal(festival.ticketStatus, 'on-sale');
+  assert.match(page, /festival\.ticketUrl/);
+  assert.deepEqual(ticketTiers.map(t => t.status), ['available', 'upcoming', 'upcoming']);
   assert.deepEqual(ticketTiers.map(t => t.baseUsd), [93, 141, 188]);
   assert.deepEqual(ticketTiers.map(t => t.totalUsd), ['99.15', '149.55', '198.90']);
   const serialized = JSON.stringify({ copy, ticketTiers });

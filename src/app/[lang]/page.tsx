@@ -28,7 +28,10 @@ export async function generateMetadata({params}:{params:Promise<{lang:string}>})
 export default async function Landing({params}:{params:Promise<{lang:string}>}) {
   const {lang} = await params; if (!isLocale(lang)) notFound();
   const t = copy[lang], {origin, indexable} = getSiteConfig();
-  const checkoutUrl = process.env.NEXT_PUBLIC_MIEVENTOS_URL || undefined;
+  const checkoutUrl = process.env.NEXT_PUBLIC_MIEVENTOS_URL || festival.ticketUrl || undefined;
+  const ticketLinkProps = checkoutUrl
+    ? { href: checkoutUrl, target: '_blank' as const, rel: 'noopener noreferrer' }
+    : { href: '#tickets' };
   const otherLang = lang === 'es' ? 'en' : 'es';
 
   return (
@@ -57,7 +60,7 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
             <span aria-hidden="true">/</span>
             <a id="en" href="/en" lang="en" hrefLang="en" aria-current={lang==='en'?'page':undefined}>EN</a>
           </nav>
-          <a className="m-cta sm" href="#tickets">{t.buyTickets}</a>
+          <a className="m-cta sm" {...ticketLinkProps}>{t.buyTickets}</a>
         </div>
       </header>
 
@@ -86,7 +89,7 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
                 <div className="m-meta-lbl">{t.metaPassesLabel}</div>
                 <div className="m-meta-val">{t.metaPassesValue}</div>
               </div>
-              <a className="m-cta" href="#tickets">{t.buyTicketsArrow}</a>
+              <a className="m-cta" {...ticketLinkProps}>{t.buyTicketsArrow}</a>
             </div>
           </div>
         </section>
@@ -170,7 +173,7 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
               <br />
               {t.footerSummaryLine2}
             </p>
-            <a className="m-cta sm" href="#tickets">{t.buyTicketsArrow}</a>
+            <a className="m-cta sm" {...ticketLinkProps}>{t.buyTicketsArrow}</a>
           </div>
           <div className="m-f-col">
             <h3>{t.footerIndexTitle}</h3>
@@ -192,7 +195,7 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
           <div className="m-f-col">
             <h3>{t.footerAccessTitle}</h3>
             <ul>
-              <li><a href="#tickets">{festival.ticketProvider}</a></li>
+              <li><a {...ticketLinkProps}>{checkoutUrl ? `${festival.ticketProvider} ↗` : festival.ticketProvider}</a></li>
               <li><a href={`/${lang}/credits`}>{t.footerCredits}</a></li>
             </ul>
           </div>

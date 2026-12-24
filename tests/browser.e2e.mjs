@@ -70,12 +70,32 @@ try {
 
         await page.screenshot({ path: `${output}/${lang}-${width}x${height}.png`, fullPage: true });
 
-        // Ticket Box Office dialog opens with Tier 1 MiEventos breakdown
-        await page.locator('#tickets .m-tix-row button.m-cta').first().click();
-        assert.equal(await page.locator('#ticket-dialog').evaluate(e => e.open), true);
-        await expect(page.locator('#ticket-dialog .price-big')).toContainText('$99.15');
-        await page.keyboard.press('Escape');
-        assert.equal(await page.locator('#ticket-dialog').evaluate(e => e.open), false);
+        // Outbound MiEventos links in header, hero, Tier 1, and footer
+        const expectedTicketUrl = 'https://www.mieventos.com/event-detail/elementaorigins2027';
+        for (const selector of [
+          '.m-header a.m-cta',
+          '.m-hero-foot a.m-cta',
+          '#tickets [data-tier="tier-1"] a.m-cta',
+          '.m-footer a.m-cta',
+          '.m-f-col a[href*="mieventos.com"]',
+        ]) {
+          const link = page.locator(selector).first();
+          assert.equal(await link.getAttribute('href'), expectedTicketUrl, selector);
+          assert.equal(await link.getAttribute('target'), '_blank', selector);
+          assert.equal(await link.getAttribute('rel'), 'noopener noreferrer', selector);
+        }
+
+        // Tier 1 CTA is active electric red-orange; Tiers 2 & 3 CTAs are disabled and greyed out
+        const tier1Bg = await page.locator('#tickets [data-tier="tier-1"] a.m-cta').evaluate(el => getComputedStyle(el).backgroundColor);
+        assert.equal(tier1Bg, 'rgb(255, 54, 25)');
+        for (const tierId of ['tier-2', 'tier-3']) {
+          const disabledCta = page.locator(`#tickets [data-tier="${tierId}"] button.m-cta`);
+          assert.equal(await disabledCta.count(), 1, tierId);
+          assert.equal(await disabledCta.isDisabled(), true, tierId);
+          assert.equal(await page.locator(`#tickets [data-tier="${tierId}"] a.m-cta`).count(), 0, tierId);
+          const bg = await disabledCta.evaluate(el => getComputedStyle(el).backgroundColor);
+          assert.notEqual(bg, 'rgb(255, 54, 25)', tierId);
+        }
 
         // Mailing list signup flow
         await page.locator('#email-open').click();
