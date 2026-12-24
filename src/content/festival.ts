@@ -134,7 +134,7 @@ export const headliners: readonly Headliner[] = [
   {
     id: 'topper',
     name: 'Topper',
-    image: '/assets/artists/topper.webp',
+    image: '/assets/artists/topper.webp?v=2',
     origin: {
       es: 'BERLÍN / TURÍN · CLUB DER VISIONÄRE',
       en: 'BERLIN / TURIN · CLUB DER VISIONÄRE',
