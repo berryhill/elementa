@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 process.env.PLAYWRIGHT_BROWSERS_PATH ||= resolve('node_modules/.cache/ms-playwright');
 const { chromium, expect } = await import('@playwright/test');
 const base = process.env.PREVIEW_URL || 'http://127.0.0.1:3107';
+const expectPublic = (process.env.SITE_STAGE || 'public') !== 'preview';
 const output = resolve('docs/verification');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({
@@ -31,26 +32,44 @@ try {
         assert.equal((await page.goto(`${base}/${lang}`, { waitUntil: 'networkidle' })).status(), 200);
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
         assert.match(await page.title(), /ELEMENTA.*ORIGINS/);
-        assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /noindex/);
-        assert.equal(await page.locator('link[rel=canonical]').count(), 0);
+        const robotsMeta = await page.locator('meta[name=robots]').getAttribute('content');
+        if (expectPublic) {
+          assert.match(robotsMeta, /index, follow/);
+          assert.doesNotMatch(robotsMeta, /noindex/);
+          assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'), `https://elementafestival.com/${lang}`);
+          assert.equal(await page.locator('link[rel=alternate][hreflang="es"]').getAttribute('href'), 'https://elementafestival.com/es');
+          assert.equal(await page.locator('link[rel=alternate][hreflang="en"]').getAttribute('href'), 'https://elementafestival.com/en');
+          assert.equal(await page.locator('link[rel=alternate][hreflang="x-default"]').getAttribute('href'), 'https://elementafestival.com/es');
+          assert.equal(await page.locator('script[type="application/ld+json"]').count(), 1);
+          const jsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+          assert(jsonLd['@graph'].some(n => Array.isArray(n['@type']) && n['@type'].includes('MusicEvent')));
+          assert(jsonLd['@graph'].some(n => n['@type'] === 'FAQPage' && n.mainEntity.length === 5));
+        } else {
+          assert.match(robotsMeta, /noindex/);
+          assert.equal(await page.locator('link[rel=canonical]').count(), 0);
+        }
         assert.equal(await page.locator('video').count(), 0);
         assert(await page.locator('#festival-dates').isVisible());
+        assert(await page.locator('#info').isVisible());
+        assert.equal(await page.locator('#info .m-faq-item').count(), 5);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
         assert.equal(
           await page.locator('img').evaluateAll(imgs => imgs.length >= 16 && imgs.every(i => i.complete && i.naturalWidth > 0)),
           true
         );
 
-        // Artists strictly above venues, and flush 3-column headliners on desktop/tablet
+        // Artists strictly above venues, venues above tickets, tickets above info FAQ
         const layout = await page.evaluate(() => {
           const lineup = document.getElementById('lineup').getBoundingClientRect();
           const schedule = document.getElementById('schedule').getBoundingClientRect();
           const tickets = document.getElementById('tickets').getBoundingClientRect();
+          const info = document.getElementById('info').getBoundingClientRect();
           const arts = [...document.querySelectorAll('.m-art')].map(el => Math.round(el.getBoundingClientRect().top));
           const bodyText = document.body.innerText;
           return {
             artistsAboveVenues: lineup.top < schedule.top,
             venuesAboveTickets: schedule.top < tickets.top,
+            ticketsAboveInfo: tickets.top < info.top,
             artTops: arts,
             has93: bodyText.includes('$93'),
             has141: bodyText.includes('$141'),
@@ -60,6 +79,7 @@ try {
         });
         assert.equal(layout.artistsAboveVenues, true);
         assert.equal(layout.venuesAboveTickets, true);
+        assert.equal(layout.ticketsAboveInfo, true);
         assert.equal(layout.has93 && layout.has141 && layout.has188, true);
         assert.equal(layout.hasFlatPrice, false);
         if (width >= 844) {
@@ -121,9 +141,11 @@ try {
         assert.equal(await page.locator('#email-dialog').evaluate(e => e.open), false);
         assert.equal(await page.locator('#email-open').evaluate(e => e === document.activeElement), true);
 
-        // Credits and locale switching
+        // Credits and locale switching (credits always stay noindex)
         await page.goto(`${base}/${lang}/credits`);
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
+        assert.match(await page.locator('meta[name=robots]').getAttribute('content'), /noindex/);
+        assert.equal(await page.locator('link[rel=canonical]').count(), 0);
         assert.match(await page.locator('main').innerText(), /CC BY-SA 3.0/);
         await page.locator(`main a[href="/${lang}"]`).click();
         await page.locator(lang === 'es' ? '#en' : '#es').click();
@@ -164,9 +186,12 @@ try {
     await context.close();
   });
 
-  await check('HTTP root, metadata endpoints, design assets and preview isolation', async () => {
+  await check('HTTP root, metadata, GEO/agent endpoints, assets and headers', async () => {
     const root = await fetch(base, { redirect: 'manual', headers: { 'user-agent': 'WhatsApp/2.24.7.81 A' } });
     assert.equal(root.status, 200);
+    assert.equal(root.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(root.headers.get('x-frame-options'), 'DENY');
+    assert.equal(root.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
     const rootHtml = await root.text();
     assert.match(rootHtml, /<html lang="es"/);
     assert.match(rootHtml, /<title>ELEMENTA ORIGINS 2027/);
@@ -174,6 +199,9 @@ try {
     assert.match(rootHtml, /property="og:image" content="https:\/\/elementafestival\.com\/assets\/elementa-social-es-v2\.jpg"/);
     assert.match(rootHtml, /property="og:image:secure_url" content="https:\/\/elementafestival\.com\/assets\/elementa-social-es-v2\.jpg"/);
     assert.match(rootHtml, /property="og:url" content="https:\/\/elementafestival\.com"/);
+    if (expectPublic) {
+      assert.match(rootHtml, /rel="canonical" href="https:\/\/elementafestival\.com\/es"/);
+    }
     for (const asset of [
       'playa-venao.webp',
       'party-jungle.webp',
@@ -186,10 +214,35 @@ try {
       'artists/topper.webp',
       'artists/triptease.webp',
     ]) {
-      assert.equal((await fetch(`${base}/assets/${asset}`)).status, 200, asset);
+      const assetRes = await fetch(`${base}/assets/${asset}`);
+      assert.equal(assetRes.status, 200, asset);
+      assert.match(assetRes.headers.get('cache-control') || '', /max-age=86400/, asset);
     }
-    assert.match(await (await fetch(base + '/robots.txt')).text(), /Allow: \//);
-    assert.doesNotMatch(await (await fetch(base + '/sitemap.xml')).text(), /<loc>/);
+    const robotsTxt = await (await fetch(base + '/robots.txt')).text();
+    assert.match(robotsTxt, /Allow: \//);
+    const sitemapXml = await (await fetch(base + '/sitemap.xml')).text();
+    if (expectPublic) {
+      assert.match(robotsTxt, /Sitemap: https:\/\/elementafestival\.com\/sitemap\.xml/i);
+      assert.match(sitemapXml, /<loc>https:\/\/elementafestival\.com\/es<\/loc>/);
+      assert.match(sitemapXml, /<loc>https:\/\/elementafestival\.com\/en<\/loc>/);
+      assert.match(sitemapXml, /hreflang="x-default"/);
+    } else {
+      assert.doesNotMatch(sitemapXml, /<loc>/);
+    }
+    const llmsRes = await fetch(base + '/llms.txt');
+    assert.equal(llmsRes.status, 200);
+    assert.match(llmsRes.headers.get('content-type') || '', /text\/markdown/);
+    const llmsText = await llmsRes.text();
+    assert.match(llmsText, /# ELEMENTA ORIGINS 2027/);
+    assert.match(llmsText, /mieventos\.com\/event-detail\/elementaorigins2027/);
+
+    const feedRes = await fetch(base + '/event.json');
+    assert.equal(feedRes.status, 200);
+    assert.match(feedRes.headers.get('content-type') || '', /application\/json/);
+    const feed = await feedRes.json();
+    assert.equal(feed.event.startDate, '2027-02-18');
+    assert.equal(feed.passes.tiers.length, 3);
+
     for (const lang of ['es', 'en']) {
       for (const userAgent of ['Mozilla/5.0', 'Googlebot', 'facebookexternalhit/1.1']) {
         const res = await fetch(`${base}/${lang}`, {
@@ -198,10 +251,18 @@ try {
         const html = await res.text();
         assert.equal(res.status, 200);
         assert.match(html, new RegExp(`<html lang="${lang}"`));
-        assert.match(html, /noindex/);
         assert.match(html, /name="description"/);
         assert.match(html, /property="og:title"/);
-        assert.doesNotMatch(html, /application\/ld\+json|rel="canonical"/);
+        if (expectPublic) {
+          assert.match(html, /<meta name="robots" content="index, follow"/);
+          assert.match(html, new RegExp(`rel="canonical" href="https://elementafestival\\.com/${lang}"`));
+          assert.match(html, /application\/ld\+json/);
+          assert.match(html, /"MusicEvent"/);
+          assert.match(html, /"FAQPage"/);
+        } else {
+          assert.match(html, /noindex/);
+          assert.doesNotMatch(html, /application\/ld\+json|rel="canonical"/);
+        }
       }
     }
   });

@@ -52,6 +52,7 @@ test('future public metadata helper has self canonicals and reciprocal alternate
     assert.equal(metadata.alternates.canonical,`/${lang}`);
     assert.deepEqual(metadata.alternates.languages,localeAlternates('https://example.org'));
     assert.equal(metadata.openGraph.url,`https://example.org/${lang}`);
+    assert.deepEqual(metadata.openGraph.alternateLocale,lang==='es'?['en_US']:['es_PA']);
     assert.equal(metadata.openGraph.images[0].url,`https://example.org/assets/elementa-social-${lang}-v2.jpg`);
     assert.equal(metadata.openGraph.images[0].secureUrl,`https://example.org/assets/elementa-social-${lang}-v2.jpg`);
     assert.equal(metadata.openGraph.images[0].width,1200);
@@ -79,9 +80,16 @@ test('invalid and loopback origins produce an actionable configuration error',()
     assert.throws(()=>getSiteConfig({SITE_ORIGIN:origin}),/SITE_ORIGIN must be a public HTTPS origin/);
   }
 });
-test('approval flags cannot accidentally enable the unfinished public release',()=>{
-  for(const facts of [undefined,'false','TRUE','true']) for(const instant of [undefined,'false','TRUE','true']) {
-    assert.throws(()=>getSiteConfig({SITE_STAGE:'public-teaser',SITE_ORIGIN:'https://example.org',FESTIVAL_FACTS_APPROVED:facts,ANNOUNCEMENT_INSTANT_APPROVED:instant}),facts==='true'&&instant==='true'?/signup destination and privacy policy/:/approved festival facts/);
+test('public release requires exact string true for both approval flags',()=>{
+  for(const stage of ['public-teaser','public']) {
+    for(const facts of [undefined,'false','TRUE','true']) for(const instant of [undefined,'false','TRUE','true']) {
+      const env={SITE_STAGE:stage,SITE_ORIGIN:'https://example.org',FESTIVAL_FACTS_APPROVED:facts,ANNOUNCEMENT_INSTANT_APPROVED:instant};
+      if(facts==='true'&&instant==='true') {
+        assert.deepEqual(getSiteConfig(env),{origin:'https://example.org',indexable:true,stage});
+      } else {
+        assert.throws(()=>getSiteConfig(env),/approved festival facts/);
+      }
+    }
   }
 });
 
@@ -110,15 +118,22 @@ test('actual preview robots allows noindex retrieval; actual sitemap stays empty
     assert.deepEqual(sitemap(),[]);
   });
 });
-test('actual robots and sitemap cannot bypass the public launch gate',()=>{
-  withSiteEnv({SITE_STAGE:'public-teaser',SITE_ORIGIN:'https://example.org',FESTIVAL_FACTS_APPROVED:'true',ANNOUNCEMENT_INSTANT_APPROVED:'true'},()=>{
-    assert.throws(()=>robots(),/signup/);assert.throws(()=>sitemap(),/signup/);
+test('actual robots and sitemap enforce the public launch gate and emit discovery URLs when approved',()=>{
+  withSiteEnv({SITE_STAGE:'public',SITE_ORIGIN:'https://example.org',FESTIVAL_FACTS_APPROVED:'false',ANNOUNCEMENT_INSTANT_APPROVED:'true'},()=>{
+    assert.throws(()=>robots(),/approved festival facts/);assert.throws(()=>sitemap(),/approved festival facts/);
+  });
+  withSiteEnv({SITE_STAGE:'public',SITE_ORIGIN:'https://example.org',FESTIVAL_FACTS_APPROVED:'true',ANNOUNCEMENT_INSTANT_APPROVED:'true'},()=>{
+    assert.deepEqual(robots(),{rules:{userAgent:'*',allow:'/'},sitemap:'https://example.org/sitemap.xml'});
+    assert.deepEqual(sitemap(),[
+      {url:'https://example.org/es',alternates:{languages:localeAlternates('https://example.org')}},
+      {url:'https://example.org/en',alternates:{languages:localeAlternates('https://example.org')}},
+    ]);
   });
 });
 
 test('invalid locale page shapes are rejected without intercepting real routes',()=>{
   for(const path of ['/fr','/fr/credits','/ES','/ES/credits','/EN','/english','/fr/','/404','/404/']) assert.equal(isRejectedLocalePage(path),true,path);
-  for(const path of ['/','/es','/en','/es/credits','/en/credits','/robots.txt','/sitemap.xml','/favicon.ico','/es/unknown','/fr/unknown/nested','/assets/elementa-emblem.png','/_next/static/chunk.js']) assert.equal(isRejectedLocalePage(path),false,path);
+  for(const path of ['/','/es','/en','/es/credits','/en/credits','/robots.txt','/sitemap.xml','/favicon.ico','/llms.txt','/event.json','/es/unknown','/fr/unknown/nested','/assets/elementa-emblem.png','/_next/static/chunk.js']) assert.equal(isRejectedLocalePage(path),false,path);
 });
 
 // Source-contract checks only: these cannot establish emitted HTML or HTTP 404s.

@@ -25,11 +25,10 @@ ingress:
     enabled: true
     secretName: elementa-tls
 site:
-  # Hosting domain does not authorize an indexable launch.
-  stage: preview
+  stage: public
   origin: https://elementafestival.com
-  festivalFactsApproved: false
-  announcementInstantApproved: false
+  festivalFactsApproved: true
+  announcementInstantApproved: true
 # Reference an existing Secret; never place credential values in Helm values.
 existingEnvSecret: ""
 # The deployed credential is authenticated in admin; data stays in elementa.

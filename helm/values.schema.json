@@ -62,7 +62,9 @@
       "properties": {
         "stage": {
           "enum": [
-            "preview"
+            "preview",
+            "public-teaser",
+            "public"
           ]
         },
         "origin": {

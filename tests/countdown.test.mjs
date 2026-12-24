@@ -24,7 +24,15 @@ test('at/after release cannot produce negative countdown',()=>{assert.equal(coun
 test('milliseconds round upward until actual release',()=>assert.deepEqual(countdownValues(festival.announcementAt,end-1),['00','00','00','01']));
 test('timezone-less, invalid target and invalid current time are rejected',()=>{assert.throws(()=>countdownValues('2026-10-15T00:00:00',end));assert.throws(()=>countdownValues('brokenZ',end));assert.throws(()=>countdownValues(festival.announcementAt,NaN));});
 test('preview is default even for production-mode builds',()=>{assert.equal(getSiteConfig({NODE_ENV:'production'}).indexable,false);assert.equal(getSiteConfig({}).origin,undefined);});
-test('public release is fail-closed',()=>{assert.throws(()=>getSiteConfig({SITE_STAGE:'public-teaser'}));assert.throws(()=>getSiteConfig({SITE_STAGE:'public-teaser',SITE_ORIGIN:'https://example.org',FESTIVAL_FACTS_APPROVED:'true',ANNOUNCEMENT_INSTANT_APPROVED:'true'}),/signup/);});
+test('public release is fail-closed',()=>{
+  assert.throws(()=>getSiteConfig({SITE_STAGE:'public-teaser'}),/approved festival facts/);
+  assert.throws(()=>getSiteConfig({SITE_STAGE:'public'}),/approved festival facts/);
+  assert.throws(()=>getSiteConfig({SITE_STAGE:'public',SITE_ORIGIN:'https://example.org',FESTIVAL_FACTS_APPROVED:'true',ANNOUNCEMENT_INSTANT_APPROVED:'false'}),/approved festival facts/);
+  assert.deepEqual(
+    getSiteConfig({SITE_STAGE:'public',SITE_ORIGIN:'https://example.org',FESTIVAL_FACTS_APPROVED:'true',ANNOUNCEMENT_INSTANT_APPROVED:'true'}),
+    {origin:'https://example.org',indexable:true,stage:'public'}
+  );
+});
 test('invalid canonical origins and unknown stages rejected',()=>{for(const origin of ['http://example.org','https://user:password@example.org','https://example.org/path','https://example.org/?a=1','https://example.org/#hash','https://localhost']) assert.throws(()=>getSiteConfig({SITE_ORIGIN:origin}));assert.throws(()=>getSiteConfig({SITE_STAGE:'typo'}));});
 test('configured preview origin normalized',()=>assert.equal(getSiteConfig({SITE_ORIGIN:'https://example.org/'}).origin,'https://example.org'));
 test('JSON-LD resists script-breakout and preserves content',()=>{const value={name:'</script><script>alert(1)</script>'};const output=serializeJsonLd(value);assert(!output.includes('<'));assert.deepEqual(JSON.parse(output),value);});

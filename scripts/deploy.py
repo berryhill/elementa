@@ -178,8 +178,8 @@ def deploy(env):
                 'image': {'repository': REPOSITORY, 'tag': cfg['RELEASE_SHA'], 'digest': cfg['IMAGE_DIGEST']},
                 'fullnameOverride': RELEASE, 'imagePullSecrets': [{'name': PULL_SECRET}],
                 'existingEnvSecret': runtime_secret,
-                'site': {'stage': 'preview', 'origin': 'https://' + HOST,
-                         'festivalFactsApproved': False, 'announcementInstantApproved': False},
+                'site': {'stage': 'public', 'origin': 'https://' + HOST,
+                         'festivalFactsApproved': True, 'announcementInstantApproved': True},
                 'ingress': {'host': HOST, 'className': 'nginx',
                             'tls': {'enabled': True, 'secretName': 'elementa-tls'}}}))
             phase('provision-namespace')

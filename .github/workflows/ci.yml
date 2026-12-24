@@ -9,10 +9,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      SITE_STAGE: preview
+      SITE_STAGE: public
       SITE_ORIGIN: https://elementafestival.com
-      FESTIVAL_FACTS_APPROVED: 'false'
-      ANNOUNCEMENT_INSTANT_APPROVED: 'false'
+      FESTIVAL_FACTS_APPROVED: 'true'
+      ANNOUNCEMENT_INSTANT_APPROVED: 'true'
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

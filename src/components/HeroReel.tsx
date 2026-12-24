@@ -39,7 +39,8 @@ export default function HeroReel({ lang }: { lang: Locale }) {
           src={slide.src}
           alt=""
           aria-hidden="true"
-          fetchPriority={i === 0 ? 'high' : undefined}
+          fetchPriority={i === 0 ? 'high' : 'low'}
+          decoding={i === 0 ? 'sync' : 'async'}
         />
       ))}
       <div className="m-hero-veil" aria-hidden="true" />
