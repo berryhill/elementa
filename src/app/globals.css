@@ -1,27 +1,32 @@
 :root {
   color-scheme: dark;
-  --ink: #060606;
-  --ink-dialog: #060707;
-  --fg: #f0ede6;
-  --muted: #a8a39a;
-  --subtle: #9a958c;
-  --line: rgba(229, 225, 214, 0.16);
+  --ink: #070808;
+  --ink-elevated: #0e1010;
+  --ink-dialog: #0a0b0b;
+  --fg: #f2efe9;
+  --muted: #aba59b;
+  --subtle: #969086;
+  --line: rgba(229, 225, 214, 0.14);
   --line-strong: rgba(229, 225, 214, 0.24);
-  --electric: #ff3619;
-  --sand: #e7d3b8;
-  --sand-light: #ebdac2;
-  --sage: #b8baa9;
 
-  /* Official ELEMENTA Brand Book 4-Element Palette */
-  --bb-ag-deep: #013A54;
-  --bb-ag-mid: #00A7A7;
-  --bb-ag-hi: #4CC9C6;
-  --bb-ti-deep: #353D20;
-  --bb-ti-hi: #8AB346;
-  --bb-ai-sand: #C9B89F;
-  --bb-ai-bone: #E5E1D6;
-  --bb-fu-mid: #D2471F;
-  --bb-fu-text: #ff7b47;
+  /* Official ELEMENTA Brand Book & 4-Element Tile Palette */
+  --ember: #e05526;
+  --ember-soft: #ef6c3b;
+  --sand: #d7cbbd;
+  --sand-light: #ede7dc;
+  --sage: #b6b8a6;
+
+  --bb-ag-deep: #023a53;
+  --bb-ag-mid: #00a7a7;
+  --bb-ag-hi: #4cc9c6;
+  --bb-ti-deep: #343d20;
+  --bb-ti-mid: #7f9f3d;
+  --bb-ti-hi: #99bf4b;
+  --bb-fu-deep: #9c1c11;
+  --bb-fu-mid: #d2471f;
+  --bb-fu-text: #ef6c3b;
+  --bb-ai-sand: #d7cbbd;
+  --bb-ai-bone: #e5e1d6;
 }
 
 *, *::before, *::after {
@@ -36,13 +41,17 @@ html {
 }
 
 body {
+  --font-brand: var(--font-display, 'Montserrat'), 'Montserrat', system-ui, sans-serif;
+  --font-sans: var(--font-body, 'Outfit'), 'Outfit', system-ui, sans-serif;
   margin: 0;
   min-height: 100dvh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   background: var(--ink);
   color: var(--fg);
-  font-family: var(--font-space), 'Space Grotesk', system-ui, sans-serif;
+  font-family: var(--font-sans);
+  font-weight: 400;
 }
 
 img {
@@ -62,7 +71,7 @@ a {
 button:focus-visible,
 a:focus-visible,
 main:focus-visible {
-  outline: 2px solid var(--bb-ai-bone);
+  outline: 2px solid var(--sand-light);
   outline-offset: 4px;
 }
 
@@ -81,15 +90,14 @@ main:focus-visible {
 }
 
 .el-ico {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
-  display: inline-block;
-  vertical-align: middle;
+  display: block;
 }
 
 /* ============================================================
-   MONOLITH 03D — OFFICIAL BRAND BOOK HAIRLINE & HEADER
+   ELEMENTA BRAND HAIRLINE & HEADER
    ============================================================ */
 .monolith-page {
   background: var(--ink);
@@ -104,59 +112,78 @@ main:focus-visible {
   width: 100%;
 }
 .m-el-hairline .ag { background: var(--bb-ag-mid); }
-.m-el-hairline .ti { background: var(--bb-ti-hi); }
+.m-el-hairline .ti { background: var(--bb-ti-mid); }
 .m-el-hairline .fu { background: var(--bb-fu-mid); }
 .m-el-hairline .ai { background: var(--bb-ai-sand); }
 
 .m-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px 32px;
+  gap: 16px;
+  padding: 16px 36px;
+  background: rgba(7, 8, 8, 0.88);
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
 }
 
 .m-brand-link {
   display: inline-flex;
   align-items: center;
+  gap: 11px;
   flex-shrink: 0;
+  text-decoration: none;
+}
+
+.m-brand-emblem {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  object-fit: contain;
 }
 
 .m-header img.wm {
-  height: 18px;
+  height: 15px;
   width: auto;
 }
 
 .m-coords {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-family: var(--font-brand);
+  font-size: 10.5px;
+  font-weight: 400;
   color: var(--subtle);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .m-header-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
 }
 
 .m-nav {
   display: flex;
-  gap: 20px;
+  gap: 22px;
   align-items: center;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-family: var(--font-brand);
   font-size: 11px;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .m-nav a {
   text-decoration: none;
-  color: #c2bdb4;
+  color: #c8c2b8;
   min-height: 36px;
   display: inline-flex;
   align-items: center;
+  transition: color 0.2s ease;
 }
 
 .m-nav a:hover {
@@ -167,9 +194,10 @@ main:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-family: var(--font-brand);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
 }
 
 .languages span {
@@ -185,62 +213,70 @@ main:focus-visible {
   padding: 0 4px;
   text-decoration: none;
   color: var(--subtle);
+  transition: color 0.2s ease;
+}
+
+.languages a:hover {
+  color: var(--sand-light);
 }
 
 .languages a[aria-current="page"] {
   color: var(--fg);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 5px;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
 }
 
 .m-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   min-height: 44px;
-  padding: 11px 22px;
-  background: var(--electric);
-  color: #060606;
+  padding: 12px 24px;
+  background: var(--ember);
+  color: var(--ink);
   text-decoration: none;
-  border: 0;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--font-brand);
+  font-size: 11px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.16em;
   white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .m-cta:hover {
-  background: var(--fg);
-  color: #060606;
+  background: var(--sand-light);
+  color: var(--ink);
 }
 
 .m-cta:disabled,
 .m-cta.is-disabled {
-  background: rgba(229, 225, 214, 0.08);
-  color: #8c877f;
+  background: rgba(229, 225, 214, 0.06);
+  color: #9a948a;
   border: 1px solid rgba(229, 225, 214, 0.16);
   cursor: not-allowed;
 }
 
 .m-cta:disabled:hover,
 .m-cta.is-disabled:hover {
-  background: rgba(229, 225, 214, 0.08);
-  color: #8c877f;
+  background: rgba(229, 225, 214, 0.06);
+  color: #9a948a;
 }
 
 .m-cta.sm {
   min-height: 38px;
-  padding: 8px 16px;
-  font-size: 11px;
+  padding: 9px 18px;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
 }
 
 /* ============================================================
-   HERO — EXACT 03D MONOLITH NOIR PROPORTIONS
+   HERO — ATMOSPHERIC COASTAL EDITORIAL
    ============================================================ */
 .m-hero {
   position: relative;
@@ -248,7 +284,7 @@ main:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 56px 32px 36px;
+  padding: 60px 36px 40px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background-color: var(--ink);
@@ -260,9 +296,9 @@ main:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: contrast(1.08) brightness(0.82);
+  filter: contrast(1.06) brightness(0.84) saturate(1.05);
   opacity: 0;
-  transition: opacity 0.9s ease;
+  transition: opacity 1s ease;
 }
 
 .reel-layer.on {
@@ -273,34 +309,50 @@ main:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(0deg, #060606 0%, rgba(6, 6, 6, 0.45) 55%, rgba(6, 6, 6, 0.78) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(7, 8, 8, 0.52) 0%,
+    rgba(7, 8, 8, 0.3) 36%,
+    rgba(7, 8, 8, 0.78) 72%,
+    #070808 100%
+  );
 }
 
 .m-reel-idx {
   position: absolute;
-  top: 20px;
-  right: 32px;
+  top: 22px;
+  right: 36px;
   z-index: 3;
   display: flex;
-  gap: 8px;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11px;
+  gap: 6px;
+  font-family: var(--font-brand);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
 }
 
 .m-reel-idx button {
-  background: rgba(6, 6, 6, 0.55);
+  background: rgba(7, 8, 8, 0.52);
+  backdrop-filter: blur(6px);
   border: 0;
   border-bottom: 2px solid transparent;
-  color: #b5b0a7;
-  padding: 6px 5px;
-  min-width: 28px;
+  border-radius: 1px;
+  color: #bcb6ac;
+  padding: 6px 7px;
+  min-width: 30px;
   min-height: 32px;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.m-reel-idx button:hover {
+  color: var(--fg);
+  background: rgba(7, 8, 8, 0.72);
 }
 
 .m-reel-idx button.on {
   color: var(--fg);
-  border-bottom-color: var(--electric);
+  border-bottom-color: var(--ember);
 }
 
 .m-hero-inner {
@@ -312,66 +364,89 @@ main:focus-visible {
 }
 
 .m-kicker {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
+  position: relative;
+  padding-left: 34px;
+  font-family: var(--font-brand);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.5;
   text-transform: uppercase;
-  color: var(--electric);
-  margin: 0 0 12px;
+  color: var(--sand);
+  margin: 0 0 16px;
+}
+
+.m-kicker::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 22px;
+  height: 1px;
+  background: var(--ember);
 }
 
 .m-kicker-tight {
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .m-kicker-h2 {
-  font-size: 11.5px;
-  line-height: 1.4;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.m-hero .m-kicker {
+  color: var(--sand-light);
+  text-shadow: 0 1px 14px rgba(7, 8, 8, 0.85);
 }
 
 .m-h1 {
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: clamp(36px, 7vw, 112px);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
+  font-family: var(--font-brand);
+  font-weight: 300;
+  font-size: clamp(32px, 5.8vw, 88px);
+  line-height: 1.04;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  margin: 0 0 24px;
-  max-width: 14ch;
+  margin: 0 0 28px;
+  max-width: 16ch;
   color: var(--fg);
+  text-shadow: 0 2px 24px rgba(7, 8, 8, 0.55);
 }
 
 .m-hero-foot {
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr auto;
-  gap: 20px;
+  gap: 22px;
   align-items: end;
-  border-top: 1px solid rgba(229, 225, 214, 0.22);
-  padding-top: 18px;
+  border-top: 1px solid rgba(215, 203, 189, 0.22);
+  padding-top: 20px;
 }
 
 .m-meta-lbl {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-family: var(--font-brand);
   font-size: 10px;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--subtle);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .m-meta-val {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 13.5px;
-  font-weight: 700;
+  font-family: var(--font-brand);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   color: var(--fg);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ============================================================
-   SECTIONS — ROSTER (ABOVE VENUES), TIMETABLE, BOX OFFICE
+   SECTIONS — ROSTER, VENUES & 4 ELEMENTS, BOX OFFICE, FAQ
    ============================================================ */
 .m-sec {
-  padding: 68px 32px;
+  padding: 76px 36px;
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -382,82 +457,89 @@ main:focus-visible {
 
 .m-sec-head {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
   align-items: end;
-  margin-bottom: 42px;
+  margin-bottom: 46px;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 22px;
+  padding-bottom: 26px;
 }
 
 .m-sec-head h2 {
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-weight: 800;
-  font-size: clamp(28px, 4vw, 52px);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  margin: 8px 0 0;
+  font-family: var(--font-brand);
+  font-weight: 300;
+  font-size: clamp(26px, 3.6vw, 46px);
+  line-height: 1.12;
+  letter-spacing: 0.1em;
+  margin: 10px 0 0;
   text-transform: uppercase;
+  color: var(--fg);
 }
 
 .m-sec-head p {
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1.6;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 15.5px;
+  line-height: 1.68;
 }
 
 /* 3 Flush Headliners */
 .m-head-gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 58px;
+  gap: 28px;
+  margin-bottom: 60px;
 }
 
 .m-art-frame {
   aspect-ratio: 3 / 3.5;
   overflow: hidden;
-  background: #121212;
-  margin-bottom: 12px;
-  border-top: 2px solid rgba(229, 225, 214, 0.28);
+  background: #0f1111;
+  margin-bottom: 14px;
+  border-top: 1px solid rgba(215, 203, 189, 0.34);
 }
 
 .m-art-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.12);
-  transition: filter 0.35s ease, transform 0.5s ease;
+  filter: grayscale(88%) contrast(1.06);
+  transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .m-art:hover .m-art-frame img {
   filter: grayscale(0%) contrast(1.02);
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 
 .m-art .sub {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-family: var(--font-brand);
   font-size: 10.5px;
-  color: var(--bb-ai-sand);
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  color: var(--sand);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .m-art h3 {
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-size: 30px;
-  font-weight: 800;
-  margin: 0 0 6px;
+  font-family: var(--font-brand);
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0 0 8px;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.1em;
+  color: var(--fg);
 }
 
 .m-art p {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.58;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 14px;
+  line-height: 1.62;
   color: var(--muted);
 }
 
@@ -465,8 +547,8 @@ main:focus-visible {
 .m-locals-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
-  padding-top: 24px;
+  gap: 16px;
+  padding-top: 28px;
   border-top: 1px solid var(--line);
 }
 
@@ -475,74 +557,126 @@ main:focus-visible {
   width: 100%;
   height: auto;
   object-fit: cover;
-  filter: grayscale(100%) contrast(1.1);
-  transition: filter 0.3s ease;
-  margin-bottom: 8px;
-  border-top: 2px solid rgba(229, 225, 214, 0.24);
+  filter: grayscale(88%) contrast(1.05);
+  transition: filter 0.35s ease;
+  margin-bottom: 10px;
+  border-top: 1px solid rgba(215, 203, 189, 0.26);
 }
 
-.m-loc-item:hover img { filter: grayscale(0%); }
+.m-loc-item:hover img {
+  filter: grayscale(0%);
+}
 
 .m-loc-item strong {
   display: block;
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-size: 16px;
+  font-family: var(--font-brand);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: var(--fg);
+  margin-bottom: 3px;
 }
 
 .m-loc-item span {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-family: var(--font-brand);
   font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--subtle);
 }
 
-/* Timetable Matrix */
+/* Venues & Four Elements Matrix */
 .m-matrix {
   border-top: 1px solid var(--line-strong);
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .m-m-row {
   display: grid;
-  grid-template-columns: 165px 210px 190px 1fr 200px;
+  grid-template-columns: 195px 220px 190px 1fr 200px;
   gap: 18px;
   align-items: center;
-  padding: 20px 0;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
+  transition: border-color 0.25s ease;
+}
+
+.m-m-row:hover {
+  border-bottom-color: var(--line-strong);
 }
 
 .m-m-row .date {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  font-weight: 700;
+  font-family: var(--font-brand);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   color: var(--bb-ag-hi);
+  font-variant-numeric: tabular-nums;
+}
+
+.m-el-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--bb-ag-deep);
+  color: #ffffff;
+  border: 1px solid rgba(76, 201, 198, 0.32);
 }
 
 .m-m-row.tierra .date { color: var(--bb-ti-hi); }
+.m-m-row.tierra .m-el-badge {
+  background: var(--bb-ti-deep);
+  color: #ffffff;
+  border-color: rgba(153, 191, 75, 0.34);
+}
+
 .m-m-row.fuego .date { color: var(--bb-fu-text); }
+.m-m-row.fuego .m-el-badge {
+  background: var(--bb-fu-deep);
+  color: #ffffff;
+  border-color: rgba(239, 108, 59, 0.36);
+}
+
 .m-m-row.aire .date { color: var(--bb-ai-bone); }
+.m-m-row.aire .m-el-badge {
+  background: var(--bb-ai-sand);
+  color: var(--ink);
+  border-color: rgba(229, 225, 214, 0.45);
+}
 
 .m-m-row .venue {
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-size: 22px;
-  font-weight: 800;
+  font-family: var(--font-brand);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--fg);
 }
 
 .m-m-row .hrs {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  color: #c7c2b8;
+  font-family: var(--font-brand);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 .m-m-row .acts {
+  font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--fg);
 }
 
@@ -550,18 +684,19 @@ main:focus-visible {
   width: 200px;
   height: 78px;
   object-fit: cover;
-  filter: grayscale(70%);
-  transition: filter 0.3s ease;
+  border-radius: 1px;
+  filter: grayscale(42%) contrast(1.04);
+  transition: filter 0.35s ease;
 }
 
 .m-m-row:hover img {
-  filter: grayscale(0%);
+  filter: grayscale(0%) contrast(1.02);
 }
 
 /* Box Office Matrix */
 .m-boxoffice {
   border-top: 1px solid var(--line-strong);
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .m-tix-row {
@@ -569,18 +704,18 @@ main:focus-visible {
   grid-template-columns: 1.1fr 1.4fr 210px auto;
   gap: 20px;
   align-items: center;
-  padding: 22px 0;
+  padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .m-tier-eyebrow {
   display: block;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-brand);
+  font-size: 10.5px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 4px;
+  letter-spacing: 0.18em;
+  margin-bottom: 6px;
 }
 
 .m-tier-eyebrow.agua { color: var(--bb-ag-hi); }
@@ -590,45 +725,54 @@ main:focus-visible {
 
 .m-tix-row h3 {
   margin: 0;
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-size: 22px;
-  font-weight: 800;
+  font-family: var(--font-brand);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+  color: var(--fg);
 }
 
 .m-tix-row .inc {
+  font-family: var(--font-sans);
+  font-weight: 300;
   font-size: 14px;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.58;
 }
 
 .m-tix-row .usd {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 30px;
-  font-weight: 700;
+  font-family: var(--font-brand);
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: 0.02em;
   color: var(--fg);
   line-height: 1.05;
+  font-variant-numeric: tabular-nums;
 }
 
 .m-tix-row .fee-sub {
   display: block;
-  font-size: 10.5px;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--subtle);
   margin-top: 6px;
   white-space: nowrap;
 }
 
 .m-tix-row .m-cta {
-  min-width: 168px;
+  min-width: 174px;
 }
 
 /* Mailing List Band inside Box Office */
 .m-updates-band {
-  margin-top: 32px;
-  padding: 24px 28px;
+  margin-top: 34px;
+  padding: 26px 30px;
   border: 1px solid var(--line);
-  background: rgba(229, 225, 214, 0.025);
+  border-radius: 2px;
+  background: var(--ink-elevated);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -637,51 +781,55 @@ main:focus-visible {
 }
 
 .m-updates-lbl {
-  margin: 0 0 4px;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  margin: 0 0 5px;
+  font-family: var(--font-brand);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--bb-ai-bone);
+  color: var(--sand-light);
 }
 
 .m-updates-copy {
   margin: 0;
-  font-size: 14px;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 14.5px;
   color: var(--muted);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 /* Festival Info & FAQ Matrix */
 .m-faq-grid {
-  margin: 18px 0 0;
+  margin: 20px 0 0;
   border-top: 1px solid var(--line-strong);
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0 36px;
+  gap: 0 40px;
 }
 
 .m-faq-item {
-  padding: 22px 0;
+  padding: 24px 0;
   border-bottom: 1px solid var(--line);
 }
 
 .m-faq-item dt {
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-size: 17px;
-  font-weight: 800;
-  line-height: 1.25;
+  font-family: var(--font-brand);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.42;
   text-transform: uppercase;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.06em;
   color: var(--fg);
-  margin: 0 0 8px;
+  margin: 0 0 10px;
 }
 
 .m-faq-item dd {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.62;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.68;
   color: var(--muted);
 }
 
@@ -689,40 +837,70 @@ main:focus-visible {
 .m-footer {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 32px 30px;
+  padding: 0 36px 34px;
 }
 
 .m-f-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 28px;
-  padding: 52px 0 38px;
-  border-bottom: 1px solid rgba(229, 225, 214, 0.14);
+  gap: 32px;
+  padding: 54px 0 40px;
+  border-bottom: 1px solid var(--line);
 }
 
-.m-f-grid img.wm {
-  height: 22px;
+.m-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.m-footer-brand .m-brand-emblem {
+  width: 34px;
+  height: 34px;
+}
+
+.m-footer-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.m-footer-lockup img.wm {
+  height: 18px;
   width: auto;
-  margin-bottom: 14px;
+  margin: 0;
+}
+
+.m-footer-edition {
+  font-family: var(--font-brand);
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--sand);
 }
 
 .m-f-grid p {
-  margin: 0 0 18px;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 12px;
-  line-height: 1.65;
+  margin: 0 0 20px;
+  font-family: var(--font-brand);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.85;
   color: var(--muted);
-  max-width: 36ch;
+  max-width: 38ch;
+  font-variant-numeric: tabular-nums;
 }
 
 .m-f-col h3 {
-  margin: 0 0 12px;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  margin: 0 0 14px;
+  font-family: var(--font-brand);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--bb-ai-bone);
+  color: var(--sand);
 }
 
 .m-f-col ul {
@@ -730,14 +908,16 @@ main:focus-visible {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 9px;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 12px;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 300;
 }
 
 .m-f-col a {
   text-decoration: none;
-  color: #c7c2b8;
+  color: #cbc5bc;
+  transition: color 0.2s ease;
 }
 
 .m-f-col a:hover {
@@ -750,11 +930,12 @@ main:focus-visible {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  padding-top: 20px;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  padding-top: 22px;
+  font-family: var(--font-brand);
   font-size: 10.5px;
+  font-weight: 400;
   color: var(--subtle);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
@@ -762,19 +943,19 @@ main:focus-visible {
    TICKET BOX OFFICE MODAL (NATIVE <dialog>)
    ============================================================ */
 .tix-modal {
-  border: 1px solid rgba(229, 225, 214, 0.26);
+  border: 1px solid rgba(215, 203, 189, 0.28);
   border-radius: 2px;
-  padding: 28px 26px;
+  padding: 30px 28px;
   max-width: 470px;
   width: calc(100vw - 32px);
   background: var(--ink-dialog);
   color: var(--fg);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.78);
-  font-family: var(--font-space), 'Space Grotesk', sans-serif;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+  font-family: var(--font-sans);
 }
 
 .tix-modal::backdrop {
-  background: rgba(0, 0, 0, 0.76);
+  background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(6px);
 }
 
@@ -783,49 +964,58 @@ main:focus-visible {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .tix-modal-head small {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-brand);
+  font-size: 10px;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--bb-ag-hi);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .tix-modal-close {
   background: none;
-  border: 1px solid rgba(229, 225, 214, 0.28);
+  border: 1px solid rgba(215, 203, 189, 0.28);
+  border-radius: 2px;
   color: var(--fg);
   min-height: 36px;
-  padding: 5px 10px;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11px;
+  padding: 5px 12px;
+  font-family: var(--font-brand);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .tix-modal h3 {
   margin: 0 0 8px;
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-size: 22px;
-  line-height: 1.15;
+  font-family: var(--font-brand);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .tix-modal .price-big {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-family: var(--font-brand);
   font-size: 20px;
   line-height: 1.3;
-  font-weight: 700;
-  color: var(--bb-ai-bone);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--sand-light);
   margin: 10px 0 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .tix-modal p {
   margin: 0 0 18px;
   font-size: 14px;
-  line-height: 1.58;
+  font-weight: 300;
+  line-height: 1.62;
   color: #c7c3ba;
 }
 
@@ -838,40 +1028,42 @@ main:focus-visible {
 }
 
 .tix-modal .note {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11px;
-  line-height: 1.55;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.58;
   color: var(--subtle);
   padding-top: 12px;
-  border-top: 1px solid rgba(229, 225, 214, 0.12);
+  border-top: 1px solid var(--line);
 }
 
 /* ============================================================
    MAILING LIST SIGNUP DIALOG (#email-open / #email-dialog)
-   Preserves native accessibility & sand-on-ink Monolith styling
+   Aligned to ELEMENTA brand typography & sand-on-obsidian palette
    ============================================================ */
 #email-cta {
   margin: 0;
 }
 
 #email-open {
-  border: 1px solid rgba(229, 225, 214, 0.48);
-  color: var(--fg);
+  border: 1px solid rgba(215, 203, 189, 0.48);
+  color: var(--sand-light);
   background: transparent;
-  padding: 11px 20px;
+  padding: 12px 22px;
   border-radius: 2px;
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-family: var(--font-brand);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   min-height: 44px;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 #email-open:hover:not(:disabled) {
-  background: rgba(229, 225, 214, 0.12);
-  border-color: var(--fg);
+  background: var(--sand-light);
+  border-color: var(--sand-light);
+  color: var(--ink);
 }
 
 #email-open:disabled {
@@ -891,14 +1083,14 @@ main:focus-visible {
   border-radius: 2px;
   background: var(--ink-dialog);
   color: var(--sand-light);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   text-align: left;
-  box-shadow: 0 24px 80px #0008;
+  box-shadow: 0 24px 80px #000a;
 }
 
 #email-dialog::backdrop {
-  background: #060707b3;
-  backdrop-filter: blur(4px);
+  background: #060707c0;
+  backdrop-filter: blur(6px);
 }
 
 #email-dialog * {
@@ -906,24 +1098,26 @@ main:focus-visible {
 }
 
 #email-dialog h2 {
-  margin: 0 24px 16px 0;
-  font-family: 'Trebuchet MS', Arial, sans-serif;
-  font-size: 25px;
+  margin: 0 28px 14px 0;
+  font-family: var(--font-brand);
+  font-size: 21px;
   font-weight: 400;
   line-height: 1.35;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--sand-light);
   text-wrap: balance;
 }
 
 #email-dialog p {
   font-size: 14px;
+  font-weight: 300;
   line-height: 1.65;
-  margin: 0 0 24px;
+  margin: 0 0 22px;
 }
 
 #email-dialog #email-intro {
-  color: var(--sage);
+  color: var(--muted);
 }
 
 #email-dialog .email-close {
@@ -940,13 +1134,16 @@ main:focus-visible {
 }
 
 #email-dialog .email-close:hover {
-  background: color-mix(in srgb, var(--sand) 8%, transparent);
+  background: color-mix(in srgb, var(--sand) 10%, transparent);
 }
 
 #email-dialog label.email-label {
   display: block;
-  font-size: 12px;
-  letter-spacing: 0.045em;
+  font-family: var(--font-brand);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   margin: 0 0 10px;
   color: var(--sand);
 }
@@ -955,12 +1152,12 @@ main:focus-visible {
   display: block;
   width: 100%;
   min-height: 48px;
-  padding: 12px;
-  border: 1px solid color-mix(in srgb, var(--sand) 50%, transparent);
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--sand) 42%, transparent);
   border-radius: 2px;
   background: color-mix(in srgb, var(--sand) 4%, var(--ink-dialog));
   color: var(--sand-light);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
 }
 
@@ -968,8 +1165,9 @@ main:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 12px;
-  line-height: 1.65;
+  font-size: 12.5px;
+  font-weight: 300;
+  line-height: 1.6;
   margin: 20px 0 14px;
 }
 
@@ -983,8 +1181,9 @@ main:focus-visible {
 
 #email-dialog .email-privacy {
   font-size: 12px;
-  line-height: 1.65;
-  color: var(--sage);
+  font-weight: 300;
+  line-height: 1.62;
+  color: var(--subtle);
   margin-bottom: 24px;
 }
 
@@ -992,22 +1191,27 @@ main:focus-visible {
   width: 100%;
   min-height: 46px;
   padding: 13px 24px;
-  border: 1px solid color-mix(in srgb, var(--sand) 67%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sand) 60%, transparent);
   border-radius: 2px;
   background: transparent;
-  color: var(--sand);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.06em;
+  color: var(--sand-light);
+  font-family: var(--font-brand);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 #email-dialog .email-submit:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--sand) 10%, transparent);
+  background: var(--sand-light);
+  border-color: var(--sand-light);
+  color: var(--ink);
 }
 
 #email-dialog [role="status"] {
   margin: 16px 0 0;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--sand-light);
   line-height: 1.65;
 }
@@ -1022,12 +1226,12 @@ main:focus-visible {
 }
 
 #email-dialog .email-success p {
-  color: var(--sage);
+  color: var(--muted);
 }
 
 #email-dialog :focus-visible,
 #email-open:focus-visible {
-  outline: 2px solid var(--sand);
+  outline: 2px solid var(--sand-light);
   outline-offset: 4px;
 }
 
@@ -1035,21 +1239,23 @@ main:focus-visible {
 .document-page {
   max-width: 760px;
   margin: 0 auto;
-  padding: 72px 24px;
-  line-height: 1.7;
+  padding: 76px 24px;
+  line-height: 1.72;
   color: var(--fg);
 }
 
 .document-page h1 {
-  font-family: var(--font-syne), 'Syne', sans-serif;
-  font-size: 32px;
-  font-weight: 800;
+  font-family: var(--font-brand);
+  font-size: 30px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   margin: 0 0 24px;
 }
 
 .document-page p {
   margin: 18px 0;
+  font-weight: 300;
   color: var(--muted);
 }
 
@@ -1062,25 +1268,27 @@ main:focus-visible {
    RESPONSIVE BREAKPOINTS
    ============================================================ */
 @media (max-width: 1160px) {
-  .m-header { padding: 14px 20px; }
+  .m-header { padding: 14px 24px; }
   .m-coords { display: none; }
-  .m-m-row { grid-template-columns: 140px 165px 150px 1fr 145px; gap: 14px; }
+  .m-m-row { grid-template-columns: 170px 175px 155px 1fr 145px; gap: 14px; }
   .m-m-row img { width: 145px; height: 66px; }
   .m-tix-row { grid-template-columns: 1.05fr 1.25fr 180px auto; gap: 14px; }
-  .m-hero-foot { grid-template-columns: 1.1fr 1fr 1fr auto; gap: 14px; }
+  .m-hero-foot { grid-template-columns: 1.1fr 1fr 1fr auto; gap: 16px; }
   .m-meta-val { font-size: 12px; }
-  .m-sec { padding: 52px 24px; }
+  .m-sec { padding: 56px 24px; }
   .m-sec-compact { padding-top: 0; }
-  .m-hero { padding: 44px 24px 30px; }
+  .m-hero { padding: 48px 24px 32px; }
   .m-footer { padding-left: 24px; padding-right: 24px; }
 }
 
 @media (max-width: 760px) {
   .m-header { padding: 12px 16px; gap: 10px; }
-  .m-header img.wm { height: 15px; }
+  .m-brand-link { gap: 8px; }
+  .m-brand-emblem { width: 20px; height: 20px; }
+  .m-header img.wm { height: 13px; }
   .m-header-right { gap: 10px; }
   .m-nav { display: none; }
-  .m-hero { padding: 64px 16px 28px; min-height: 76vh; }
+  .m-hero { padding: 64px 16px 30px; min-height: 76vh; }
   .m-reel-idx { top: 14px; right: 16px; }
   .m-hero-foot,
   .m-sec-head,
@@ -1093,19 +1301,23 @@ main:focus-visible {
   }
   .m-locals-row { grid-template-columns: repeat(2, 1fr); }
   .m-m-row img { width: 100%; height: 180px; }
-  .m-sec { padding: 46px 16px; }
+  .m-sec { padding: 48px 16px; }
   .m-sec-compact { padding-top: 0; }
   .m-footer { padding-left: 16px; padding-right: 16px; }
-  .m-tix-row { gap: 10px; padding: 18px 0; }
+  .m-tix-row { gap: 12px; padding: 20px 0; }
   .m-cta { width: 100%; }
-  .m-header .m-cta { width: auto; padding: 8px 12px; font-size: 10px; }
-  .m-updates-band { padding: 20px 18px; }
+  .m-header .m-cta { width: auto; padding: 8px 12px; font-size: 10px; letter-spacing: 0.12em; }
+  .m-updates-band { padding: 22px 18px; }
   #email-open { width: 100%; }
 }
 
 @media (max-width: 450px) {
+  .m-brand-emblem { width: 18px; height: 18px; }
+  .m-header img.wm { height: 11px; }
+  .m-h1 { font-size: 30px; letter-spacing: 0.08em; }
+  .m-sec-head h2 { font-size: 24px; letter-spacing: 0.07em; }
   #email-dialog { padding: 36px 24px 26px; }
-  #email-dialog h2 { font-size: 23px; }
+  #email-dialog h2 { font-size: 19px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

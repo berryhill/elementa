@@ -88,13 +88,13 @@ export const heroSlides: readonly HeroSlide[] = [
   {
     src: '/assets/venao-hilltop-sunset.webp',
     element: 'fuego',
-    accent: '#ff3619',
+    accent: '#E05526',
     label: { es: 'Foto 01: Atardecer en Cuckoo’s Nest', en: 'Slide 01: Cuckoo’s Nest Sunset' },
   },
   {
     src: '/assets/party-jungle.webp',
     element: 'tierra',
-    accent: '#7F9F3D',
+    accent: '#99BF4B',
     label: { es: 'Foto 02: WAO Jungle', en: 'Slide 02: WAO Jungle' },
   },
   {
@@ -106,13 +106,13 @@ export const heroSlides: readonly HeroSlide[] = [
   {
     src: '/assets/party-sunset.webp',
     element: 'fuego',
-    accent: '#ff3619',
+    accent: '#E05526',
     label: { es: 'Foto 04: Atardecer en WAO Beach', en: 'Slide 04: WAO Beach Sunset' },
   },
   {
     src: '/assets/playa-venao.webp',
     element: 'aire',
-    accent: '#E5E1D6',
+    accent: '#D7CBBD',
     label: { es: 'Foto 05: Costa de Playa Venao', en: 'Slide 05: Playa Venao Coast' },
   },
 ];

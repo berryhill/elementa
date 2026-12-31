@@ -12,11 +12,11 @@ WIDTH, HEIGHT = 1200, 630
 FONT_SANS_BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FONT_MONO_BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf'
 
-ELEMENT_BAR = ['#00A7A7', '#8AB346', '#D2471F', '#C9B89F']
-ELECTRIC = '#FF3619'
-FG = '#F0EDE6'
-MUTED = '#B8B3AA'
-INK = '#060606'
+ELEMENT_BAR = ['#00A7A7', '#7F9F3D', '#D2471F', '#D7CBBD']
+ELECTRIC = '#E05526'
+FG = '#F2EFE9'
+MUTED = '#ABA59B'
+INK = '#070808'
 
 
 def make_scrim(width: int, height: int) -> Image.Image:
