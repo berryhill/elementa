@@ -105,16 +105,16 @@ try {
           assert.equal(await link.getAttribute('rel'), 'noopener noreferrer', selector);
         }
 
-        // Tier 1 CTA is active electric red-orange; Tiers 2 & 3 CTAs are disabled and greyed out
+        // Tier 1 CTA is active Brand Fuego ember; Tiers 2 & 3 CTAs are disabled and greyed out
         const tier1Bg = await page.locator('#tickets [data-tier="tier-1"] a.m-cta').evaluate(el => getComputedStyle(el).backgroundColor);
-        assert.equal(tier1Bg, 'rgb(255, 54, 25)');
+        assert.equal(tier1Bg, 'rgb(224, 85, 38)');
         for (const tierId of ['tier-2', 'tier-3']) {
           const disabledCta = page.locator(`#tickets [data-tier="${tierId}"] button.m-cta`);
           assert.equal(await disabledCta.count(), 1, tierId);
           assert.equal(await disabledCta.isDisabled(), true, tierId);
           assert.equal(await page.locator(`#tickets [data-tier="${tierId}"] a.m-cta`).count(), 0, tierId);
           const bg = await disabledCta.evaluate(el => getComputedStyle(el).backgroundColor);
-          assert.notEqual(bg, 'rgb(255, 54, 25)', tierId);
+          assert.notEqual(bg, 'rgb(224, 85, 38)', tierId);
         }
 
         // Mailing list signup flow
@@ -209,6 +209,7 @@ try {
       'venao-hilltop-sunset.webp',
       'tiki-twilight.webp',
       'elementa-emblem.png',
+      'elementa-emblem-white.png',
       'elementa-wordmark.png',
       'artists/luis-radio.webp',
       'artists/topper.webp',

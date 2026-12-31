@@ -48,7 +48,8 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
 
       <header className="m-header">
         <a className="m-brand-link" href={`/${lang}`} aria-label={`${festival.officialName} ${festival.editionName}`}>
-          <img id="logo" className="wm" src="/assets/elementa-wordmark.png" width={1096} height={111} alt="ELEMENTA" />
+          <img className="m-brand-emblem" src="/assets/elementa-emblem-white.png" width={256} height={256} alt="" aria-hidden="true" />
+          <img id="logo" className="wm" src="/assets/elementa-wordmark.png" width={1200} height={110} alt="ELEMENTA" />
         </a>
         <span className="m-coords">{festival.coordinates} · PLAYA VENAO</span>
         <div className="m-header-right">
@@ -136,7 +137,9 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
             {scheduleRows.map(row => (
               <div key={row.id} className={`m-m-row ${row.element}`}>
                 <div className="date">
-                  <ElementMark element={row.element} />
+                  <span className="m-el-badge" aria-hidden="true">
+                    <ElementMark element={row.element} />
+                  </span>
                   <span>{row.elementLabel[lang]}</span>
                 </div>
                 <div className="venue">{row.venue}</div>
@@ -182,7 +185,13 @@ export default async function Landing({params}:{params:Promise<{lang:string}>}) 
         </div>
         <div className="m-f-grid">
           <div>
-            <img className="wm" src="/assets/elementa-wordmark.png" width={1096} height={111} alt="ELEMENTA" />
+            <div className="m-footer-brand">
+              <img className="m-brand-emblem" src="/assets/elementa-emblem-white.png" width={256} height={256} alt="" aria-hidden="true" />
+              <div className="m-footer-lockup">
+                <img className="wm" src="/assets/elementa-wordmark.png" width={1200} height={110} alt="ELEMENTA" />
+                <span className="m-footer-edition">{festival.editionName}</span>
+              </div>
+            </div>
             <p>
               {t.footerSummaryLine1}
               <br />

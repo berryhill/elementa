@@ -34,9 +34,9 @@ try {
     assert.equal(styles.overflow, false);
     assert(styles.width <= width - 30);
     if (phase !== 'before') {
-      assert.equal(styles.background, 'rgb(6, 7, 7)');
-      assert.equal(styles.color, 'rgb(235, 218, 194)');
-      assert.match(styles.titleFont, /Trebuchet/);
+      assert.equal(styles.background, 'rgb(10, 11, 11)');
+      assert.equal(styles.color, 'rgb(237, 231, 220)');
+      assert.match(styles.titleFont, /Montserrat/);
       assert.equal(styles.titleColor, styles.color);
       assert.equal(styles.radius, '2px');
     }
